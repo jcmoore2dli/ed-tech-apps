@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repaso: Examen Semestral de Español</title>
+<style>
+:root{
+  --bg:#fbf7f1; --card:#ffffff; --ink:#1f2430; --muted:#5d6472; --line:#e7e0d6;
+  --accent:#d9770b; --accent-soft:#fdebd3; --teal:#1d6b73; --teal-soft:#dff0f1;
+  --ok:#24784a; --ok-soft:#e1f3e8; --bad:#b83227; --bad-soft:#fbe4e1;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:17px;line-height:1.5;-webkit-text-size-adjust:100%}
+header{background:var(--teal);color:#fff;padding:18px 16px 14px}
+header h1{margin:0;font-size:1.35rem;letter-spacing:.2px}
+header p{margin:4px 0 0;opacity:.85;font-size:.9rem}
+nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);
+  display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch}
+nav button{flex:1 0 auto;border:0;background:none;padding:12px 14px;font:inherit;font-size:.92rem;
+  color:var(--muted);border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+nav button.on{color:var(--teal);border-bottom-color:var(--accent);font-weight:600}
+main{max-width:780px;margin:0 auto;padding:16px 14px 80px}
+h2{font-size:1.2rem;margin:18px 0 8px}
+h3{font-size:1.05rem;margin:16px 0 6px}
+.muted{color:var(--muted);font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:10px 0}
+.group-title{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:700;margin:22px 0 4px}
+details.note{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin:8px 0;overflow:hidden}
+details.note summary{list-style:none;cursor:pointer;padding:13px 16px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+details.note summary::-webkit-details-marker{display:none}
+details.note summary::after{content:"+";color:var(--accent);font-size:1.3rem;font-weight:400}
+details.note[open] summary::after{content:"–"}
+details.note .body{padding:0 16px 14px;border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--teal-soft);font-weight:600}
+td.v{color:#9aa0aa}
+.tip{background:var(--accent-soft);border-left:4px solid var(--accent);padding:8px 12px;border-radius:8px;margin:10px 0;font-size:.95rem}
+.ex{color:var(--teal);font-style:italic}
+b.hl{color:var(--accent)}
+.btn{display:inline-block;border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:600;cursor:pointer;
+  background:var(--teal);color:#fff;margin:4px 6px 4px 0}
+.btn.alt{background:#fff;color:var(--teal);border:2px solid var(--teal)}
+.btn.orange{background:var(--accent)}
+.btn:disabled{opacity:.45;cursor:default}
+.topic-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:#fff;
+  border:1px solid var(--line);border-radius:12px;margin:7px 0;cursor:pointer}
+.topic-row:active{background:var(--teal-soft)}
+.badge{font-size:.8rem;padding:3px 9px;border-radius:20px;background:#eee;color:var(--muted);white-space:nowrap}
+.badge.good{background:var(--ok-soft);color:var(--ok)}
+.badge.mid{background:var(--accent-soft);color:#93520a}
+.badge.low{background:var(--bad-soft);color:var(--bad)}
+.progress{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:6px 0 14px}
+.progress>div{height:100%;background:var(--accent);transition:width .3s}
+.qhead{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted)}
+.tag{display:inline-block;background:var(--teal-soft);color:var(--teal);font-size:.78rem;font-weight:700;padding:2px 8px;border-radius:6px;margin-bottom:6px}
+.qtext{font-size:1.12rem;margin:8px 0 14px}
+.opt{display:block;width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;
+  padding:12px 14px;margin:8px 0;font:inherit;cursor:pointer;color:var(--ink)}
+.opt:hover{border-color:var(--teal)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.feedback{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:.95rem}
+.feedback.ok{background:var(--ok-soft)}
+.feedback.no{background:var(--bad-soft)}
+.passage{background:#fffdf9;border:1px dashed var(--accent);border-radius:12px;padding:12px 14px;margin:8px 0 12px;font-size:.98rem}
+.score{font-size:2.4rem;font-weight:800;color:var(--teal);margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border:2px solid var(--teal);color:var(--teal);background:#fff;border-radius:20px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+.chip.on{background:var(--teal);color:#fff}
+.review-item{border-top:1px solid var(--line);padding:10px 0;font-size:.95rem}
+.hidden{display:none}
+.footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:30px}
+@media (min-width:700px){ body{font-size:17.5px} header{padding:22px 24px 16px} }
+</style>
+</head>
+<body>
+<header>
+  <h1>¡A repasar! Examen semestral de español</h1>
+  <p>Gramática · Cultura · Lecturas · Comprensión</p>
+</header>
+<nav id="nav">
+  <button data-view="apuntes" class="on">📘 Apuntes</button>
+  <button data-view="practica">✏️ Práctica</button>
+  <button data-view="simulacro">📝 Simulacro</button>
+  <button data-view="escuchar">🎧 Escuchar y leer</button>
+  <button data-view="errores">🔁 Mis errores</button>
+</nav>
+<main id="main"></main>
+
+<script>
+/* =====================================================================
+   STORAGE (safe: works even if the browser blocks localStorage)
+   ===================================================================== */
+const STORE_KEY = "repaso-espanol-semestral-v1";
+let STATE = {best:{}, errors:[]};
+try { const s = JSON.parse(localStorage.getItem(STORE_KEY)); if (s) STATE = Object.assign(STATE, s); } catch(e) {}
+function save(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(STATE)); } catch(e) {} }
+
+/* =====================================================================
+   TOPICS
+   ===================================================================== */
+const TOPICS = [
+  {id:"interrog",  g:"Gramática", name:"Palabras interrogativas"},
+  {id:"presente",  g:"Gramática", name:"Presente: terminaciones"},
+  {id:"ser",       g:"Gramática", name:"El verbo ser"},
+  {id:"estar",     g:"Gramática", name:"El verbo estar"},
+  {id:"eie",       g:"Gramática", name:"Cambio de raíz e → ie"},
+  {id:"ei",        g:"Gramática", name:"Cambio de raíz e → i"},
+  {id:"oue",       g:"Gramática", name:"Cambio de raíz o → ue"},
+  {id:"reflex",    g:"Gramática", name:"Verbos reflexivos"},
+  {id:"serestar",  g:"Gramática", name:"Ser vs. estar"},
+  {id:"pret",      g:"Gramática", name:"Pretérito regular"},
+  {id:"juicey",    g:"Gramática", name:"Pretérito irregular (JUICEY)"},
+  {id:"imperf",    g:"Gramática", name:"Imperfecto regular"},
+  {id:"imperfirr", g:"Gramática", name:"Imperfecto irregular"},
+  {id:"platewracf",g:"Gramática", name:"Usos del imperfecto (PLATEWRACF)"},
+  {id:"pretimp",   g:"Gramática", name:"Pretérito vs. imperfecto"},
+  {id:"muertos",   g:"Cultura",   name:"Día de los Muertos"},
+  {id:"herencia",  g:"Cultura",   name:"Mes de la Herencia Hispana"},
+  {id:"guerra",    g:"Cultura",   name:"La Guerra Civil Española"},
+  {id:"guernica",  g:"Cultura",   name:"Guernica de Pablo Picasso"},
+  {id:"elotro",    g:"Lecturas",  name:"El otro"},
+  {id:"llorona",   g:"Lecturas",  name:"La llorona"},
+  {id:"sastre",    g:"Lecturas",  name:"La hija del sastre"},
+  {id:"vocab",     g:"Vocabulario", name:"Vocabulario de cultura y lecturas"},
+  {id:"lectura",   g:"Comprensión", name:"Comprensión de lectura"}
+];
+const TOPIC = Object.fromEntries(TOPICS.map(t=>[t.id,t]));
+
+/* =====================================================================
+   VERB ENGINE (generates conjugation questions)
+   ===================================================================== */
+const P = ["yo","tú","él / ella / usted","nosotros","vosotros","ellos / ellas / ustedes"];
+const QUIZ_P = [0,1,2,3,5]; // vosotros is shown in charts but not quizzed
+const END = {
+  pres:{ar:["o","as","a","amos","áis","an"],er:["o","es","e","emos","éis","en"],ir:["o","es","e","imos","ís","en"]},
+  pret:{ar:["é","aste","ó","amos","asteis","aron"],er:["í","iste","ió","imos","isteis","ieron"],ir:["í","iste","ió","imos","isteis","ieron"]},
+  imp:{ar:["aba","abas","aba","ábamos","abais","aban"],er:["ía","ías","ía","íamos","íais","ían"],ir:["ía","ías","ía","íamos","íais","ían"]}
+};
+const PRON = ["me","te","se","nos","os","se"];
+const type = inf => inf.slice(-2);
+const stem = inf => inf.slice(0,-2);
+function regular(inf, tense){ return END[tense][type(inf)].map(e=>stem(inf)+e); }
+function changeLast(s, from, to){ const i = s.lastIndexOf(from); return i<0 ? s : s.slice(0,i)+to+s.slice(i+from.length); }
+function stemChangePresent(inf, from, to, yo){
+  const t=type(inf), st=stem(inf), ch=changeLast(st,from,to);
+  const f = END.pres[t].map((e,i)=> ([3,4].includes(i)? st : ch)+e);
+  if (yo) f[0]=yo;
+  return f;
+}
+function reflexive(forms){ return forms.map((f,i)=>PRON[i]+" "+f); }
+
+const PRESENT_REG = ["hablar","estudiar","bailar","cantar","trabajar","escuchar","comer","beber","aprender","correr","comprender","vivir","escribir","abrir","compartir","recibir"];
+const EIE = [["querer"],["pensar"],["empezar"],["preferir"],["entender"],["cerrar"],["perder"],["despertar"],["tener","tengo"],["venir","vengo"]];
+const EI  = [["pedir"],["servir"],["repetir"],["seguir","sigo"],["vestir"],["decir","digo"],["competir"]];
+const OUE = [["poder"],["dormir"],["volver"],["almorzar"],["encontrar"],["contar"],["recordar"],["costar"],["jugar","",["u","ue"]]];
+const REFL = [
+  ["levantarse", ()=>regular("levantar","pres")],
+  ["ducharse",   ()=>regular("duchar","pres")],
+  ["cepillarse", ()=>regular("cepillar","pres")],
+  ["bañarse",    ()=>regular("bañar","pres")],
+  ["peinarse",   ()=>regular("peinar","pres")],
+  ["maquillarse",()=>regular("maquillar","pres")],
+  ["despertarse",()=>stemChangePresent("despertar","e","ie")],
+  ["divertirse", ()=>stemChangePresent("divertir","e","ie")],
+  ["acostarse",  ()=>stemChangePresent("acostar","o","ue")],
+  ["vestirse",   ()=>stemChangePresent("vestir","e","i")],
+  ["ponerse",    ()=>{const f=regular("poner","pres"); f[0]="pongo"; return f;}]
+];
+const PRET_REG = ["hablar","estudiar","bailar","caminar","trabajar","cantar","comer","beber","aprender","correr","vivir","escribir","abrir","salir","recibir","decidir"];
+const IMP_REG  = ["hablar","jugar","estudiar","nadar","trabajar","caminar","comer","tener","hacer","querer","vivir","escribir","salir","dormir"];
+
+const JUICEY = {
+  J:{label:"J (raíz con J)", verbs:{decir:"dij",traer:"traj",conducir:"conduj",producir:"produj",traducir:"traduj"}},
+  U:{label:"U (raíz con U)", verbs:{tener:"tuv",estar:"estuv",poder:"pud",poner:"pus",saber:"sup",andar:"anduv"}},
+  I:{label:"I (raíz con I)", verbs:{hacer:"hic",querer:"quis",venir:"vin"}},
+  C:{label:"C (-car, -gar, -zar)", verbs:["buscar","tocar","sacar","practicar","llegar","jugar","pagar","empezar","almorzar","comenzar","cruzar"]},
+  E:{label:"E (-ir con cambio e→i, o→u)", verbs:["pedir","servir","repetir","seguir","preferir","sentir","dormir","morir"]},
+  Y:{label:"Y (i → y)", verbs:{
+      leer:["leí","leíste","leyó","leímos","leísteis","leyeron"],
+      creer:["creí","creíste","creyó","creímos","creísteis","creyeron"],
+      oír:["oí","oíste","oyó","oímos","oísteis","oyeron"],
+      caer:["caí","caíste","cayó","caímos","caísteis","cayeron"],
+      construir:["construí","construiste","construyó","construimos","construisteis","construyeron"]}},
+  S:{label:"Especiales", verbs:{
+      "ser / ir":["fui","fuiste","fue","fuimos","fuisteis","fueron"],
+      dar:["di","diste","dio","dimos","disteis","dieron"],
+      ver:["vi","viste","vio","vimos","visteis","vieron"]}}
+};
+function juiceyForms(cat, inf){
+  const c=JUICEY[cat];
+  if (cat==="J") return ["e","iste","o","imos","isteis","eron"].map(e=>c.verbs[inf]+e);
+  if (cat==="U"||cat==="I"){ const f=["e","iste","o","imos","isteis","ieron"].map(e=>c.verbs[inf]+e); if(inf==="hacer") f[2]="hizo"; return f; }
+  if (cat==="C"){ const f=regular(inf,"pret"); const st=stem(inf);
+    if (inf.endsWith("car")) f[0]=st.slice(0,-1)+"qué";
+    else if (inf.endsWith("gar")) f[0]=st+"ué";
+    else f[0]=st.slice(0,-1)+"cé";
+    return f; }
+  if (cat==="E"){ const f=regular(inf,"pret"); const st=stem(inf);
+    const ch = (inf==="dormir"||inf==="morir") ? changeLast(st,"o","u") : changeLast(st,"e","i");
+    f[2]=ch+"ió"; f[5]=ch+"ieron"; return f; }
+  return c.verbs[inf].slice();
+}
+// plausible wrong forms ("traps") for a given category
+function trapFor(cat, inf, i, correct){
+  const t=[];
+  if (cat==="J" && i===5) t.push(correct.replace(/eron$/,"ieron"));
+  if ((cat==="U"||cat==="I"||cat==="J") && (i===0||i===2)) t.push(correct.replace(/e$/,"é").replace(/o$/,"ó"));
+  if (cat==="I" && inf==="hacer" && i===2) t.push("hició");
+  if (cat==="C" && i===0) t.push(stem(inf)+"é");
+  if (cat==="E" && (i===2||i===5)) t.push(regular(inf,"pret")[i]);
+  if (cat==="E" && (i===0||i===3)) { const st=stem(inf); t.push((inf==="dormir"||inf==="morir"?changeLast(st,"o","u"):changeLast(st,"e","i"))+(i===0?"í":"imos")); }
+  if (cat==="Y" && (i===2||i===5)) t.push(stem(inf.replace("í","i"))+(i===2?"ió":"ieron"));
+  return t.filter(x=>x && x!==correct);
+}
+const rnd = a => a[Math.floor(Math.random()*a.length)];
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function pickDistractors(correct, pools){
+  const out=[]; const seen=new Set([correct]);
+  for (const pool of pools) for (const x of shuffle(pool)) { if (out.length>=3) break; if (x && !seen.has(x)) { seen.add(x); out.push(x); } }
+  return out.slice(0,3);
+}
+function conjQ(topic, tenseLabel, inf, forms, i, extraTraps, otherTenseForms, note){
+  const correct=forms[i];
+  const others=QUIZ_P.filter(k=>k!==i).map(k=>forms[k]);
+  const d=pickDistractors(correct,[extraTraps||[], otherTenseForms? [otherTenseForms[i]]:[], others]);
+  return {t:topic, gen:true, tag:tenseLabel, q:`<b>${P[i]}</b> · <span class="ex">${inf}</span>`, a:correct, d,
+          e: note || `${inf} (${tenseLabel.toLowerCase()}): ${QUIZ_P.map(k=>forms[k]).join(", ")}`};
+}
+const GEN = {
+  presente(){ const inf=rnd(PRESENT_REG), f=regular(inf,"pres"), i=rnd(QUIZ_P);
+    const wrongType = type(inf)==="ar" ? END.pres.er.map(e=>stem(inf)+e) : END.pres.ar.map(e=>stem(inf)+e);
+    return conjQ("presente","Presente",inf,f,i,[wrongType[i]],regular(inf,"pret")); },
+  ser(){ const f=["soy","eres","es","somos","sois","son"], i=rnd(QUIZ_P);
+    return conjQ("ser","Presente","ser",f,i,[],["estoy","estás","está","estamos","estáis","están"]); },
+  estar(){ const f=["estoy","estás","está","estamos","estáis","están"], i=rnd(QUIZ_P);
+    return conjQ("estar","Presente","estar",f,i,[["esto","estas","esta","estámos","estais","estan"][i]],["soy","eres","es","somos","sois","son"]); },
+  eie(){ const [inf,yo]=rnd(EIE), f=stemChangePresent(inf,"e","ie",yo), i=rnd(QUIZ_P);
+    const trap = [3].includes(i) ? changeLast(stem(inf),"e","ie")+END.pres[type(inf)][3] : regular(inf,"pres")[i];
+    return conjQ("eie","Presente",inf,f,i,[trap],null,`${inf} es e→ie dentro de la "bota": ${QUIZ_P.map(k=>f[k]).join(", ")}`); },
+  ei(){ const [inf,yo]=rnd(EI), f=stemChangePresent(inf,"e","i",yo), i=rnd(QUIZ_P);
+    const trap = i===3 ? changeLast(stem(inf),"e","i")+"imos" : regular(inf,"pres")[i];
+    return conjQ("ei","Presente",inf,f,i,[trap],null,`${inf} es e→i (solo verbos -ir): ${QUIZ_P.map(k=>f[k]).join(", ")}`); },
+  oue(){ const [inf,yo,ch]=rnd(OUE); const [a,b]=ch||["o","ue"]; const f=stemChangePresent(inf,a,b,yo), i=rnd(QUIZ_P);
+    const trap = i===3 ? changeLast(stem(inf),a,b)+END.pres[type(inf)][3] : regular(inf,"pres")[i];
+    return conjQ("oue","Presente",inf,f,i,[trap],null,`${inf} es ${a}→${b} dentro de la "bota": ${QUIZ_P.map(k=>f[k]).join(", ")}`); },
+  reflex(){ const [inf,fn]=rnd(REFL), base=fn(), f=reflexive(base), i=rnd(QUIZ_P);
+    const wrongPron = PRON.map((p,k)=>p+" "+base[i]).filter((x,k)=>k!==i && k!==4);
+    return conjQ("reflex","Presente",inf,f,i,[rnd(wrongPron), base[i]],null,`${inf}: ${QUIZ_P.map(k=>f[k]).join(", ")}`); },
+  pret(){ const inf=rnd(PRET_REG), f=regular(inf,"pret"), i=rnd(QUIZ_P);
+    const noAccent = f[i].replace("é","e").replace("ó","o").replace("í","i");
+    return conjQ("pret","Pretérito",inf,f,i,[noAccent!==f[i]?noAccent:null],regular(inf,"imp"),
+      `${inf} (pretérito): ${QUIZ_P.map(k=>f[k]).join(", ")}${noAccent!==f[i]?" — ¡el acento cambia el significado!":""}`); },
+  juicey(){ const cat=rnd(["J","U","I","C","E","Y","S","U","J","C"]); const c=JUICEY[cat];
+    const inf=rnd(Array.isArray(c.verbs)?c.verbs:Object.keys(c.verbs)); const f=juiceyForms(cat,inf);
+    let i=rnd(QUIZ_P); if (cat==="C") i=Math.random()<.65?0:i; if ((cat==="E"||cat==="Y")) i=Math.random()<.7?rnd([2,5]):i;
+    const q=conjQ("juicey","Pretérito",inf,f,i,trapFor(cat,inf,i,f[i]),null,`${inf} → grupo ${c.label}: ${QUIZ_P.map(k=>f[k]).join(", ")}`);
+    return q; },
+  imperf(){ const inf=rnd(IMP_REG), f=regular(inf,"imp"), i=rnd(QUIZ_P);
+    const wrongType = type(inf)==="ar" ? END.imp.er.map(e=>stem(inf)+e)[i] : END.imp.ar.map(e=>stem(inf)+e)[i];
+    const noAcc = f[i].replace("á","a").replace("í","i");
+    return conjQ("imperf","Imperfecto",inf,f,i,[wrongType, noAcc!==f[i]?noAcc:null],regular(inf,"pret")); },
+  imperfirr(){ const V={ser:["era","eras","era","éramos","erais","eran"],ir:["iba","ibas","iba","íbamos","ibais","iban"],ver:["veía","veías","veía","veíamos","veíais","veían"]};
+    const inf=rnd(Object.keys(V)), f=V[inf], i=rnd(QUIZ_P);
+    const traps={ser:["sía","sías","sía","síamos","","sían"],ir:["ía","ías","ía","íamos","","ían"],ver:["vía","vías","vía","víamos","","vían"]}[inf];
+    const pret={ser:JUICEY.S.verbs["ser / ir"],ir:JUICEY.S.verbs["ser / ir"],ver:JUICEY.S.verbs.ver}[inf];
+    return conjQ("imperfirr","Imperfecto",inf,f,i,[traps[i]],pret,`Solo hay 3 irregulares en el imperfecto. ${inf}: ${QUIZ_P.map(k=>f[k]).join(", ")}`); }
+};
+
+/* =====================================================================
+   QUESTION BANK (a = correct answer, d = distractors, e = explanation)
+   ===================================================================== */
+const BANK = [
+/* ---------- Interrogativas ---------- */
+{t:"interrog",q:"¿______ es tu cumpleaños? — Es el 5 de mayo.",a:"Cuándo",d:["Dónde","Cuál","Cuánto"],e:"Cuándo = when."},
+{t:"interrog",q:"¿______ vives? — Vivo en San Antonio.",a:"Dónde",d:["Adónde","De dónde","Cuándo"],e:"Dónde = where (location)."},
+{t:"interrog",q:"¿______ vas después de clase? — Voy al gimnasio.",a:"Adónde",d:["Dónde","De dónde","Cómo"],e:"Adónde = to where; it goes with movement verbs like ir."},
+{t:"interrog",q:"¿______ eres? — Soy de Colombia.",a:"De dónde",d:["Dónde","Adónde","Quién"],e:"De dónde = from where (origin)."},
+{t:"interrog",q:"¿______ hermanos tienes?",a:"Cuántos",d:["Cuántas","Cuánto","Cuáles"],e:"Cuántos agrees with hermanos (masculine plural)."},
+{t:"interrog",q:"¿______ personas hay en tu familia?",a:"Cuántas",d:["Cuántos","Cuánta","Qué"],e:"Cuántas agrees with personas (feminine plural)."},
+{t:"interrog",q:"¿______ es tu número de teléfono?",a:"Cuál",d:["Qué","Cómo","Cuánto"],e:"Use cuál + es to ask for specific information (a number, a name, an address)."},
+{t:"interrog",q:"¿______ es la capital de España?",a:"Cuál",d:["Qué","Dónde","Quién"],e:"Cuál es… asks which one out of many possibilities."},
+{t:"interrog",q:"¿______ es una ofrenda? — Es un altar con fotos, comida y flores.",a:"Qué",d:["Cuál","Cómo","Quién"],e:"Qué es… asks for a definition."},
+{t:"interrog",q:"¿______ hora es? — Son las dos.",a:"Qué",d:["Cuál","Cuánta","Cómo"],e:"¿Qué hora es? is a fixed expression. Before a noun, textbooks teach qué (¿Qué libro…?)."},
+{t:"interrog",q:"¿______ llegaste tarde? — Porque perdí el autobús.",a:"Por qué",d:["Porque","Para qué","Qué"],e:"¿Por qué? asks why. Porque (one word, no accent) answers because."},
+{t:"interrog",q:"¿______ son esos chicos? — Son mis primos.",a:"Quiénes",d:["Quién","Cuáles","Qué"],e:"Quiénes = who, plural (son… chicos)."},
+{t:"interrog",q:"¿______ está tu abuela? — Está bien, gracias.",a:"Cómo",d:["Qué","Cuál","Dónde"],e:"¿Cómo estás/está? asks how someone is."},
+{t:"interrog",q:"¿______ cuesta la entrada al museo? — Cuesta diez euros.",a:"Cuánto",d:["Cuántos","Qué","Cuál"],e:"Cuánto cuesta = how much does it cost."},
+{t:"interrog",q:"¿Cuál de estas palabras interrogativas está escrita correctamente?",a:"¿Dónde?",d:["¿Donde?","¿Cuando?","¿Como?"],e:"All question words carry a written accent: qué, quién, cuál, cuándo, dónde, cómo, cuánto, por qué."},
+
+/* ---------- Presente ---------- */
+{t:"presente",q:"Mis amigos y yo ______ (comer) en la cafetería.",a:"comemos",d:["comen","comimos","comamos"],e:"Mis amigos y yo = nosotros → -emos."},
+{t:"presente",q:"Tú ______ (escribir) muchos correos.",a:"escribes",d:["escribas","escribe","escribís"],e:"-ir verbs: tú → -es."},
+{t:"presente",q:"Usted ______ (hablar) muy bien el español.",a:"habla",d:["hablas","hable","hablo"],e:"Usted uses the él/ella form → -a."},
+{t:"presente",q:"Mis padres ______ (vivir) cerca de la escuela.",a:"viven",d:["vivan","vivimos","viviendo"],e:"Ellos → -en for -er and -ir verbs."},
+{t:"presente",q:"Yo ______ (hacer) la tarea después de cenar.",a:"hago",d:["hazo","haco","hace"],e:"Irregular yo forms: hago, tengo, pongo, salgo, traigo, digo, vengo, sé, veo, doy, voy."},
+{t:"presente",q:"¿Qué terminación usa nosotros con verbos -ir en el presente?",a:"-imos",d:["-emos","-amos","-imos con acento (-ímos)"],e:"-ar: -amos · -er: -emos · -ir: -imos."},
+
+/* ---------- Ser ---------- */
+{t:"ser",q:"Tú y yo ______ buenos amigos.",a:"somos",d:["son","estamos","sois"],e:"Tú y yo = nosotros → somos (relationship → ser)."},
+{t:"ser",q:"Ustedes ______ de Texas, ¿verdad?",a:"son",d:["están","sois","es"],e:"Origin → ser; ustedes → son."},
+{t:"ser",q:"Yo ______ alta y simpática.",a:"soy",d:["estoy","es","eres"],e:"Physical description and personality → ser."},
+{t:"ser",q:"¿Qué hora ______? — ______ la una.",a:"es / Es",d:["son / Son","está / Está","es / Son"],e:"Time uses ser; la una is singular → es."},
+
+/* ---------- Estar ---------- */
+{t:"estar",q:"Mis padres ______ en el trabajo ahora.",a:"están",d:["son","estan","estamos"],e:"Location → estar. Don't forget the accent: están."},
+{t:"estar",q:"Tú ______ muy contento hoy.",a:"estás",d:["eres","estas","está"],e:"Emotion → estar; tú → estás."},
+{t:"estar",q:"Yo ______ estudiando para el examen.",a:"estoy",d:["soy","esto","está"],e:"Action in progress (estar + -ando/-iendo) → estar."},
+
+/* ---------- Stem-changers ---------- */
+{t:"eie",q:"Yo ______ (querer) ir a la fiesta.",a:"quiero",d:["quero","queremos","quieren"],e:"querer: quiero, quieres, quiere, queremos, quieren."},
+{t:"eie",q:"Nosotros ______ (pensar) que el examen es fácil.",a:"pensamos",d:["piensamos","piensan","pensemos"],e:"Nosotros is outside the 'boot': no stem change."},
+{t:"eie",q:"La clase ______ (empezar) a las ocho.",a:"empieza",d:["empeza","empiezan","empezó"],e:"empezar (e→ie): empieza."},
+{t:"eie",q:"¿______ (preferir) tú el té o el chocolate?",a:"Prefieres",d:["Preferes","Prefiere","Prefirieres"],e:"preferir: the LAST e of the stem changes → prefieres."},
+{t:"eie",q:"¿En qué formas del presente NO hay cambio de raíz?",a:"nosotros y vosotros",d:["yo y tú","él y ellos","solo yo"],e:"Stem changes happen inside the 'boot' (yo, tú, él, ellos) but not in nosotros/vosotros."},
+{t:"ei",q:"En el restaurante, yo siempre ______ (pedir) tacos.",a:"pido",d:["pedo","piedo","pedimos"],e:"pedir (e→i): pido, pides, pide, pedimos, piden."},
+{t:"ei",q:"Los camareros ______ (servir) la comida.",a:"sirven",d:["serven","sierven","servimos"],e:"servir (e→i): sirven."},
+{t:"ei",q:"Nosotros ______ (repetir) las palabras nuevas.",a:"repetimos",d:["repitimos","repiten","repetemos"],e:"Nosotros: no change → repetimos."},
+{t:"ei",q:"Yo ______ (seguir) las instrucciones.",a:"sigo",d:["siguo","sego","sigue"],e:"seguir: sigo (gu → g before o), sigues, sigue, seguimos, siguen."},
+{t:"ei",q:"¿Qué tipo de verbos tiene el cambio e → i?",a:"Solo verbos -ir",d:["Solo verbos -ar","Verbos -ar y -er","Todos los verbos"],e:"e→i happens only with -ir verbs (pedir, servir, repetir, seguir, vestir)."},
+{t:"oue",q:"Yo no ______ (poder) ir al cine hoy.",a:"puedo",d:["podo","pudo","podemos"],e:"poder (o→ue): puedo."},
+{t:"oue",q:"Nosotros ______ (dormir) ocho horas.",a:"dormimos",d:["duermimos","duermen","durmimos"],e:"Nosotros: no stem change."},
+{t:"oue",q:"¿A qué hora ______ (almorzar) ustedes?",a:"almuerzan",d:["almorzan","almuerzamos","almuerzas"],e:"almorzar (o→ue): almuerzan."},
+{t:"oue",q:"Mi hermano ______ (jugar) al fútbol los sábados.",a:"juega",d:["juga","jugua","juegan"],e:"jugar is the only u→ue verb: juego, juegas, juega, jugamos, juegan."},
+
+/* ---------- Reflexivos ---------- */
+{t:"reflex",q:"Yo ______ (levantarse) a las seis y media.",a:"me levanto",d:["se levanta","me levanta","levanto me"],e:"Reflexive pronoun matches the subject: yo → me + levanto."},
+{t:"reflex",q:"Nosotros ______ (cepillarse) los dientes después de comer.",a:"nos cepillamos",d:["se cepillamos","nos cepillan","cepillamos nos"],e:"nosotros → nos + cepillamos."},
+{t:"reflex",q:"Mis hermanos ______ (despertarse) tarde los sábados.",a:"se despiertan",d:["se desperten","nos despiertan","se despertan"],e:"despertarse is e→ie: se despiertan."},
+{t:"reflex",q:"¿A qué hora ______ (acostarse) tú?",a:"te acuestas",d:["te acostas","se acuesta","te acuesto"],e:"acostarse is o→ue: te acuestas."},
+{t:"reflex",q:"Ella ______ (vestirse) rápidamente.",a:"se viste",d:["se veste","se vista","me visto"],e:"vestirse is e→i: se viste."},
+{t:"reflex",q:"¿Cuál oración NO es reflexiva?",a:"Ana baña al perro.",d:["Ana se baña.","Ana se peina.","Ana se ducha."],e:"Reflexive = the subject does the action to itself. Ana bathes the dog → not reflexive."},
+{t:"reflex",q:"Voy a ______ temprano mañana.",a:"levantarme",d:["levantarse","me levantar","levanto"],e:"With an infinitive, attach the pronoun: levantarme (or: Me voy a levantar)."},
+
+/* ---------- Ser vs. estar ---------- */
+{t:"serestar",q:"Mi abuela ______ de Puerto Rico.",a:"es",d:["está","son","esta"],e:"Origin → ser (DOCTOR)."},
+{t:"serestar",q:"Madrid ______ en España.",a:"está",d:["es","están","son"],e:"Location of a place or thing → estar (PLACE)."},
+{t:"serestar",q:"La fiesta ______ en la casa de Ana.",a:"es",d:["está","son","están"],e:"Trick! Where an EVENT takes place → ser."},
+{t:"serestar",q:"Hoy yo ______ muy cansado.",a:"estoy",d:["soy","es","está"],e:"Temporary condition → estar."},
+{t:"serestar",q:"______ las tres y media.",a:"Son",d:["Es","Están","Está"],e:"Time → ser; plural hours → son."},
+{t:"serestar",q:"Nosotros ______ estudiantes de español.",a:"somos",d:["estamos","son","sois"],e:"Occupation → ser."},
+{t:"serestar",q:"La sopa ______ fría; necesito calentarla.",a:"está",d:["es","son","ser"],e:"Condition right now → estar."},
+{t:"serestar",q:"Hoy ______ martes, 3 de marzo.",a:"es",d:["está","son","estamos en"],e:"Days and dates → ser."},
+{t:"serestar",q:"Las chicas ______ nerviosas antes del examen.",a:"están",d:["son","es","estan"],e:"Emotion → estar."},
+{t:"serestar",q:"Ella ______ mi prima.",a:"es",d:["está","son","estoy"],e:"Relationship → ser."},
+{t:"serestar",q:"El cuadro Guernica ______ en el Museo Reina Sofía.",a:"está",d:["es","son","ser"],e:"Location of a thing → estar."},
+{t:"serestar",q:"Guernica ______ un cuadro de Pablo Picasso.",a:"es",d:["está","son","estar"],e:"Identifying what something is (characteristic) → ser."},
+{t:"serestar",q:"¿Qué significa «Juan es aburrido»?",a:"Juan is boring.",d:["Juan is bored.","Juan was bored.","Juan is getting bored."],e:"ser aburrido = boring (personality). estar aburrido = bored (feeling)."},
+{t:"serestar",q:"¿Qué significa «La manzana está verde»?",a:"The apple is unripe.",d:["The apple is a green type of apple.","The apple was green.","The apple is rich."],e:"estar verde = not ripe. ser verde = green in color."},
+
+/* ---------- Pretérito regular ---------- */
+{t:"pret",q:"Ayer yo ______ (hablar) con mi abuela.",a:"hablé",d:["hablo","habló","hablaba"],e:"Yo (pretérito -ar) → -é. Without the accent, hablo is present tense!"},
+{t:"pret",q:"Anoche ellos ______ (comer) pizza.",a:"comieron",d:["comeron","comían","comen"],e:"-er/-ir ellos → -ieron."},
+{t:"pret",q:"La semana pasada tú ______ (escribir) un ensayo.",a:"escribiste",d:["escribistes","escribías","escribió"],e:"tú → -iste (no 's' at the end!)."},
+{t:"pret",q:"El sábado nosotros ______ (bailar) en la fiesta.",a:"bailamos",d:["bailemos","bailábamos","bailaron"],e:"-ar nosotros is the same in present and preterite; context (el sábado) tells you it's past."},
+{t:"pret",q:"Mi hermana ______ (vivir) en Madrid en 2023.",a:"vivió",d:["vivio","vivía","vive"],e:"él/ella → -ió (with accent)."},
+{t:"pret",q:"¿Qué palabras indican el pretérito?",a:"ayer, anoche, el año pasado, una vez",d:["siempre, todos los días, a menudo","cada verano, de niño, generalmente","mientras, normalmente, a veces"],e:"Specific, completed time → pretérito."},
+
+/* ---------- JUICEY ---------- */
+{t:"juicey",q:"Ayer yo ______ (hacer) la tarea.",a:"hice",d:["hací","hizo","hicé"],e:"I-stem: hic- → hice (no accent on irregular stems)."},
+{t:"juicey",q:"Mi papá ______ (hacer) la cena anoche.",a:"hizo",d:["hició","hico","hacía"],e:"hacer → él hizo (c changes to z to keep the sound)."},
+{t:"juicey",q:"Ellos ______ (decir) la verdad.",a:"dijeron",d:["dijieron","decieron","dicieron"],e:"J-stem verbs drop the i: -eron (dijeron, trajeron, condujeron)."},
+{t:"juicey",q:"Yo ______ (tener) que estudiar mucho.",a:"tuve",d:["tení","tuví","tuvé"],e:"U-stem: tuv- + e."},
+{t:"juicey",q:"Ella ______ (leer) La llorona en clase.",a:"leyó",d:["leió","leía","leó"],e:"Y-changers: i → y in él/ella and ellos: leyó, leyeron."},
+{t:"juicey",q:"Yo ______ (jugar) al béisbol ayer.",a:"jugué",d:["jugé","jugó","juegué"],e:"-gar verbs: yo → -gué to keep the hard g sound."},
+{t:"juicey",q:"Yo ______ (empezar) el proyecto el lunes.",a:"empecé",d:["empezé","empiecé","empezó"],e:"-zar verbs: z → c before e: empecé. (No stem change in the preterite for -ar verbs.)"},
+{t:"juicey",q:"Yo ______ (buscar) mi libro por toda la casa.",a:"busqué",d:["buscé","buscó","busquí"],e:"-car verbs: c → qu: busqué."},
+{t:"juicey",q:"Los niños ______ (dormir) muy mal anoche.",a:"durmieron",d:["dormieron","duermieron","dormían"],e:"-ir stem-changers: o → u in él/ellos: durmió, durmieron."},
+{t:"juicey",q:"La camarera ______ (servir) la paella.",a:"sirvió",d:["servió","sierve","sirvó"],e:"-ir stem-changers: e → i in él/ellos: sirvió, sirvieron."},
+{t:"juicey",q:"El verano pasado nosotros ______ (ir) a la playa.",a:"fuimos",d:["íbamos","fueron","vamos"],e:"ser and ir share the same preterite: fui, fuiste, fue, fuimos, fueron."},
+{t:"juicey",q:"Tener, estar, poder, poner y saber pertenecen al grupo…",a:"U (tuv-, estuv-, pud-, pus-, sup-)",d:["J (dij-, traj-)","I (hic-, quis-, vin-)","Y (leyó, oyó)"],e:"U-stem verbs: tuve, estuve, pude, puse, supe, anduve."},
+{t:"juicey",q:"¿Cuál forma está bien escrita?",a:"vino",d:["vinó","venió","venó"],e:"Irregular preterite stems take NO written accent: vine, vino."},
+{t:"juicey",q:"Ayer yo le ______ (dar) un regalo a mi madre.",a:"di",d:["dí","dé","daba"],e:"dar: di, diste, dio, dimos, dieron (no accents)."},
+
+/* ---------- Imperfecto ---------- */
+{t:"imperf",q:"De niño, yo ______ (jugar) con mi perro todos los días.",a:"jugaba",d:["jugué","juegaba","jugía"],e:"Habitual past → imperfecto. No stem changes in the imperfect!"},
+{t:"imperf",q:"Nosotros ______ (vivir) en Ohio cuando era pequeño.",a:"vivíamos",d:["vivíabamos","vivimos","vivabamos"],e:"-ir imperfect: -íamos."},
+{t:"imperf",q:"Ellas ______ (hablar) por teléfono todas las noches.",a:"hablaban",d:["hablaron","hablían","hablában"],e:"-ar imperfect: -aban."},
+{t:"imperf",q:"¿Qué significa «Yo comía»?",a:"I was eating / I used to eat",d:["I ate (once)","I will eat","I eat"],e:"Imperfect = was ___ing / used to ___ / would (habitually)."},
+{t:"imperf",q:"¿Qué forma lleva acento?",a:"nosotros: hablábamos",d:["yo: hablába","ellos: hablában","tú: hablábas"],e:"-ar imperfect: only nosotros has an accent (-ábamos). -er/-ir: every form has í."},
+
+/* ---------- Imperfecto irregular ---------- */
+{t:"imperfirr",q:"Cuando yo ______ (ser) pequeña, vivía en México.",a:"era",d:["fui","sía","seía"],e:"ser → era, eras, era, éramos, eran."},
+{t:"imperfirr",q:"Los domingos nosotros siempre ______ (ir) al parque.",a:"íbamos",d:["fuimos","ibamos","iríamos"],e:"ir → iba, ibas, iba, íbamos, iban."},
+{t:"imperfirr",q:"Mis abuelos ______ (ver) la tele cada noche.",a:"veían",d:["vían","vieron","veyan"],e:"ver → veía, veías, veía, veíamos, veían."},
+{t:"imperfirr",q:"¿Cuántos verbos son irregulares en el imperfecto?",a:"Tres: ser, ir y ver",d:["Cinco: ser, ir, ver, tener y hacer","Uno: ser","Todos los verbos con cambio de raíz"],e:"Only ser, ir and ver are irregular in the imperfect."},
+{t:"imperfirr",q:"¿Cuál es el imperfecto de «hay»?",a:"había",d:["hubo","habió","hayía"],e:"hay (there is/are) → había (there was/were)."},
+
+/* ---------- Usos del imperfecto ---------- */
+{t:"platewracf",q:"«Mi abuelo tenía ochenta años.» ¿Por qué se usa el imperfecto?",a:"Edad (age)",d:["Acción terminada","Hora","Interrupción"],e:"Age in the past → imperfecto."},
+{t:"platewracf",q:"«Eran las ocho de la noche.» ¿Por qué se usa el imperfecto?",a:"Hora (time)",d:["Edad","Clima","Acción terminada"],e:"Telling time in the past → imperfecto."},
+{t:"platewracf",q:"«Hacía frío y llovía.» ¿Por qué se usa el imperfecto?",a:"Clima (weather)",d:["Emoción","Lugar","Edad"],e:"Weather as background → imperfecto."},
+{t:"platewracf",q:"«Estaba muy triste ese día.» ¿Por qué se usa el imperfecto?",a:"Emoción (emotion)",d:["Lugar","Hora","Acción repetida"],e:"Emotions/feelings in the past → imperfecto."},
+{t:"platewracf",q:"«Estábamos en la playa.» ¿Por qué se usa el imperfecto?",a:"Lugar (location)",d:["Edad","Clima","Acción terminada"],e:"Where someone was (background) → imperfecto."},
+{t:"platewracf",q:"«Siempre jugábamos en el parque.» ¿Por qué se usa el imperfecto?",a:"Acción repetida o habitual",d:["Acción terminada","Edad","Hora"],e:"Repeated/habitual actions (siempre, todos los días) → imperfecto."},
+{t:"platewracf",q:"«Yo leía cuando sonó el teléfono.» ¿Por qué «leía» está en imperfecto?",a:"Acción en progreso (was reading)",d:["Edad","Acción terminada","Hora"],e:"Ongoing action that gets interrupted → imperfecto. The interruption (sonó) → pretérito."},
+{t:"platewracf",q:"«La casa era grande y tenía un jardín.» ¿Por qué se usa el imperfecto?",a:"Descripción / características",d:["Acción terminada","Interrupción","Hora"],e:"Describing people, places and things in the past → imperfecto."},
+{t:"platewracf",q:"«Ella era alta y muy simpática.» ¿Por qué se usa el imperfecto?",a:"Descripción física y personalidad",d:["Acción terminada","Lugar","Hora"],e:"Physical description and personality → imperfecto."},
+{t:"platewracf",q:"¿Qué expresiones indican el imperfecto?",a:"siempre, todos los días, de niño, mientras",d:["ayer, anoche, de repente","una vez, el lunes pasado","en 1937, hace dos años"],e:"Habit, ongoing time and background → imperfecto."},
+
+/* ---------- Pretérito vs. imperfecto ---------- */
+{t:"pretimp",q:"Cuando yo ______ niño, vivía en Texas.",a:"era",d:["fui","soy","estaba"],e:"Age/description in the past → imperfecto (era)."},
+{t:"pretimp",q:"Ayer yo ______ al cine con mis amigos.",a:"fui",d:["iba","voy","era"],e:"Completed action at a specific time (ayer) → pretérito."},
+{t:"pretimp",q:"De niños, mis primos y yo siempre ______ en el parque.",a:"jugábamos",d:["jugamos","jugaron","juegan"],e:"siempre + habit → imperfecto."},
+{t:"pretimp",q:"Yo leía un libro cuando mi hermano ______.",a:"llegó",d:["llegaba","llega","llegué"],e:"The interruption → pretérito."},
+{t:"pretimp",q:"______ las diez de la noche cuando terminé la tarea.",a:"Eran",d:["Fueron","Son","Estaban"],e:"Time in the past → imperfecto."},
+{t:"pretimp",q:"El año pasado mi familia ______ a México una vez.",a:"viajó",d:["viajaba","viaja","viajábamos"],e:"una vez = one completed event → pretérito."},
+{t:"pretimp",q:"De repente, el teléfono ______.",a:"sonó",d:["sonaba","suena","sonaron"],e:"de repente = suddenly → pretérito."},
+{t:"pretimp",q:"Todas las tardes, mientras yo estudiaba, mi madre ______ la cena.",a:"preparaba",d:["preparó","prepara","preparé"],e:"todas las tardes (habit) + mientras (two ongoing actions at the same time) → imperfecto."},
+{t:"pretimp",q:"Picasso ______ Guernica en 1937.",a:"pintó",d:["pintaba","pinta","pintaron"],e:"A completed event at a specific time → pretérito."},
+{t:"pretimp",q:"La Guerra Civil Española ______ en 1936.",a:"empezó",d:["empezaba","empieza","empecé"],e:"Beginning of an event → pretérito."},
+{t:"pretimp",q:"Borges ______ sentado en un banco cuando vio al otro.",a:"estaba",d:["estuvo","está","fue"],e:"Background/situation → imperfecto; the event (vio) → pretérito."},
+{t:"pretimp",q:"Todos los veranos nosotros ______ a la playa.",a:"íbamos",d:["fuimos","vamos","iban"],e:"todos los veranos = habit → imperfecto."},
+{t:"pretimp",q:"Anoche yo ______ ocho horas.",a:"dormí",d:["dormía","durmí","duermo"],e:"anoche + completed → pretérito."},
+{t:"pretimp",q:"Mi abuela ______ setenta años cuando visitó España.",a:"tenía",d:["tuvo","tiene","tenió"],e:"Age → imperfecto."},
+{t:"pretimp",q:"Hacía sol y los pájaros cantaban. De pronto, ______ a llover.",a:"empezó",d:["empezaba","empieza","empezaron"],e:"Background (imperfecto) + sudden event (pretérito)."},
+
+/* ---------- Vocabulario ---------- */
+{t:"vocab",q:"¿Qué significa «la ofrenda»?",a:"an altar with offerings",d:["a parade", "a skeleton costume", "a sugar skull"],e:"la ofrenda = an altar with offerings."},
+{t:"vocab",q:"¿Qué significa «el difunto»?",a:"a person who has died",d:["a grandparent", "a ghost story", "a holiday"],e:"el difunto = a person who has died."},
+{t:"vocab",q:"¿Qué significa «la vela»?",a:"a candle",d:["a flower", "a grave", "a mask"],e:"la vela = a candle."},
+{t:"vocab",q:"¿Qué significa «la tumba»?",a:"a grave / tomb",d:["a drum", "a candle", "a cemetery gate"],e:"la tumba = a grave / tomb."},
+{t:"vocab",q:"¿Qué significa «la calavera»?",a:"a skull",d:["a skeleton costume", "a flower", "a candle"],e:"la calavera = a skull."},
+{t:"vocab",q:"¿Qué significa «recordar»?",a:"to remember",d:["to record a video", "to celebrate", "to forget"],e:"recordar = to remember."},
+{t:"vocab",q:"¿Qué significa «la herencia»?",a:"heritage",d:["inheritance tax", "history class", "a holiday parade"],e:"la herencia = heritage."},
+{t:"vocab",q:"¿Qué significa «el desfile»?",a:"a parade",d:["a flag", "a festival meal", "a dance"],e:"el desfile = a parade."},
+{t:"vocab",q:"¿Qué significa «la independencia»?",a:"independence",d:["a government", "a war", "a holiday"],e:"la independencia = independence."},
+{t:"vocab",q:"¿Qué significa «la guerra»?",a:"war",d:["guard", "peace", "army"],e:"la guerra = war."},
+{t:"vocab",q:"¿Qué significa «el ejército»?",a:"the army",d:["the exercise", "the government", "the enemy"],e:"el ejército = the army."},
+{t:"vocab",q:"¿Qué significa «la dictadura»?",a:"a dictatorship",d:["a dictionary", "a republic", "a declaration"],e:"la dictadura = a dictatorship."},
+{t:"vocab",q:"¿Qué significa «el bombardeo»?",a:"a bombing",d:["a firefighter", "a bomb shelter", "a battle plan"],e:"el bombardeo = a bombing."},
+{t:"vocab",q:"¿Qué significa «el cuadro»?",a:"a painting",d:["a square frame only", "a picture book", "a sculpture"],e:"el cuadro = a painting."},
+{t:"vocab",q:"¿Qué significa «el pintor»?",a:"the painter",d:["the painting", "the paint", "the museum"],e:"el pintor = the painter."},
+{t:"vocab",q:"¿Qué significa «el sastre»?",a:"a tailor",d:["a soldier", "a shoemaker", "a seamstress"],e:"el sastre = a tailor."},
+{t:"vocab",q:"¿Qué significa «la costurera»?",a:"a seamstress",d:["a cook", "a tailor’s shop", "a nurse"],e:"la costurera = a seamstress."},
+{t:"vocab",q:"¿Qué significa «esconderse»?",a:"to hide",d:["to escape the country", "to be arrested", "to sew"],e:"esconderse = to hide."},
+{t:"vocab",q:"¿Qué significa «guardar un secreto»?",a:"to keep a secret",d:["to tell a secret", "to guard a prisoner", "to save money"],e:"guardar un secreto = to keep a secret."},
+{t:"vocab",q:"¿Qué significa «la leyenda»?",a:"a legend",d:["a reading lesson", "a map key only", "a true news story"],e:"la leyenda = a legend."},
+{t:"vocab",q:"¿Qué significa «llorar»?",a:"to cry",d:["to rain", "to call", "to shout"],e:"llorar = to cry."},
+{t:"vocab",q:"¿Qué significa «el río»?",a:"the river",d:["the laugh", "the lake", "the sea"],e:"el río = the river."},
+{t:"vocab",q:"¿Qué significa «el espíritu»?",a:"the spirit / ghost",d:["the mirror", "the speech", "the special day"],e:"el espíritu = the spirit / ghost."},
+{t:"vocab",q:"¿Qué significa «advertir»?",a:"to warn",d:["to advertise", "to scare", "to promise"],e:"advertir = to warn."},
+{t:"vocab",q:"¿Qué significa «el banco (en «El otro»)»?",a:"a bench",d:["a bank (money)", "a boat", "a bridge"],e:"el banco (en «El otro») = a bench."},
+{t:"vocab",q:"¿Qué significa «el sueño»?",a:"a dream (also: sleepiness)",d:["a song", "a memory", "a sound"],e:"el sueño = a dream (also: sleepiness)."},
+{t:"vocab",q:"¿Qué significa «la noticia»?",a:"a news story",d:["a notice board", "a notebook", "a newspaper office"],e:"la noticia = a news story."},
+{t:"vocab",q:"¿Qué significa «el presentador»?",a:"the news anchor / host",d:["the president", "the present", "the reporter’s camera"],e:"el presentador = the news anchor / host."},
+{t:"vocab",q:"El altar del Día de los Muertos se llama…",a:"la ofrenda",d:["la calavera","la tumba","la vela"],e:"la ofrenda = altar with photos, food, candles and flowers."},
+{t:"vocab",q:"La persona que hace trajes y ropa para hombres es…",a:"el sastre",d:["el pintor","el soldado","el presentador"],e:"el sastre = tailor; la costurera = seamstress."},
+
+/* ---------- Día de los Muertos ---------- */
+{t:"muertos",q:"¿Cuándo se celebra el Día de los Muertos?",a:"El 1 y el 2 de noviembre",d:["El 31 de octubre","El 16 de septiembre","El 12 de octubre"],e:"1 y 2 de noviembre. No es lo mismo que Halloween."},
+{t:"muertos",q:"¿En qué país es más famosa esta celebración?",a:"México",d:["España","Argentina","Cuba"],e:"Es una tradición mexicana muy importante (también se celebra en otros países de Centroamérica)."},
+{t:"muertos",q:"¿Qué es una ofrenda?",a:"Un altar para los seres queridos que murieron, con fotos, comida, velas y flores",d:["Un disfraz para pedir dulces","Un desfile militar","Una canción tradicional"],e:"La ofrenda honra y da la bienvenida a los espíritus de la familia."},
+{t:"muertos",q:"¿Cuál es la flor tradicional del Día de los Muertos?",a:"El cempasúchil (marigold)",d:["La rosa roja","El girasol","El tulipán"],e:"Según la tradición, su color naranja y su olor guían a los espíritus."},
+{t:"muertos",q:"¿Qué pan especial se come?",a:"El pan de muerto",d:["El pan dulce de Navidad","La rosca de reyes","El pan de ajo"],e:"El pan de muerto es redondo y tiene decoraciones en forma de huesos."},
+{t:"muertos",q:"¿Quién es La Catrina?",a:"Un esqueleto elegante con sombrero, creado por el artista José Guadalupe Posada",d:["Una reina española","La protagonista de La llorona","Una diosa griega"],e:"La Catrina es un símbolo del Día de los Muertos."},
+{t:"muertos",q:"¿Cuál es el espíritu de la celebración?",a:"Celebrar la vida y recordar con alegría a los muertos",d:["Tener miedo de los fantasmas","Llorar en silencio todo el día","Celebrar una batalla"],e:"Es una fiesta de memoria y alegría, no de miedo."},
+{t:"muertos",q:"Tradicionalmente, ¿a quiénes se dedica el 1 de noviembre?",a:"A los niños que murieron (los angelitos)",d:["A los soldados","A los abuelos vivos","A los santos de España"],e:"1 de noviembre: los niños. 2 de noviembre: los adultos."},
+{t:"muertos",q:"¿De dónde viene esta tradición?",a:"De la mezcla de tradiciones indígenas (aztecas) y católicas",d:["Solo de Estados Unidos","De la Guerra Civil Española","De una película"],e:"Combina creencias prehispánicas con el Día de Todos los Santos y el Día de los Fieles Difuntos."},
+{t:"muertos",q:"¿Qué hacen muchas familias en el cementerio?",a:"Limpian y decoran las tumbas, y comparten comida y música",d:["Pintan murales de guerra","Celebran la independencia","Compran disfraces"],e:"Visitar y decorar las tumbas es una costumbre importante."},
+{t:"muertos",q:"¿Qué artista mexicano le dio el nombre «Catrina» al pintarla en un mural famoso?",a:"Diego Rivera",d:["Pablo Picasso","Francisco Franco","Jorge Luis Borges"],e:"Posada la creó; Diego Rivera la llamó «La Catrina» en su mural Sueño de una tarde dominical en la Alameda Central."},
+{t:"muertos",q:"¿Por qué es importante estudiar el Día de los Muertos?",a:"Muestra cómo una cultura ve la muerte como parte de la vida y honra a la familia",d:["Porque es igual a Halloween","Porque es una celebración de una guerra","Porque solo se celebra en España"],e:"Es una tradición de memoria familiar y de identidad cultural."},
+{t:"muertos",q:"¿Qué reconocimiento recibió esta tradición de la UNESCO?",a:"Patrimonio Cultural Inmaterial de la Humanidad",d:["Maravilla del Mundo","Premio Nobel","Capital Cultural de Europa"],e:"La UNESCO la reconoce como Patrimonio Cultural Inmaterial de la Humanidad."},
+
+/* ---------- Mes de la Herencia Hispana ---------- */
+{t:"herencia",q:"¿Cuándo es el Mes de la Herencia Hispana?",a:"Del 15 de septiembre al 15 de octubre",d:["Todo el mes de mayo","Del 1 al 30 de septiembre","Del 1 de noviembre al 1 de diciembre"],e:"Empieza a mitad de septiembre y termina a mitad de octubre."},
+{t:"herencia",q:"¿Dónde se celebra oficialmente?",a:"En los Estados Unidos",d:["Solo en España","Solo en México","En la Unión Europea"],e:"Es una celebración nacional de los Estados Unidos."},
+{t:"herencia",q:"¿Por qué empieza el 15 de septiembre?",a:"Es el aniversario de la independencia de Costa Rica, El Salvador, Guatemala, Honduras y Nicaragua",d:["Es el cumpleaños de Picasso","Es el fin de la Guerra Civil","Es el Día de los Muertos"],e:"Estos cinco países se independizaron el 15 de septiembre de 1821."},
+{t:"herencia",q:"¿Qué país celebra su independencia el 16 de septiembre?",a:"México",d:["Chile","Cuba","España"],e:"México: 16 de septiembre. Chile: 18 de septiembre."},
+{t:"herencia",q:"¿Qué país celebra su independencia el 18 de septiembre?",a:"Chile",d:["México","Perú","Colombia"],e:"Chile celebra sus Fiestas Patrias el 18 de septiembre."},
+{t:"herencia",q:"¿Cómo empezó esta celebración?",a:"Como una semana en 1968; se amplió a un mes en 1988",d:["Como un mes en 1492","Como un día en 2010","Como una fiesta religiosa en España"],e:"Semana de la Herencia Hispana (1968) → Mes de la Herencia Hispana (1988)."},
+{t:"herencia",q:"¿Cuál es el propósito del Mes de la Herencia Hispana?",a:"Honrar la historia, la cultura y las contribuciones de los hispanos y latinos en EE. UU.",d:["Celebrar el fin de una guerra","Recordar a los muertos","Celebrar el Año Nuevo"],e:"Reconoce las contribuciones de las comunidades hispanas y latinas."},
+{t:"herencia",q:"¿Qué presidente de EE. UU. creó la Semana de la Herencia Hispana en 1968?",a:"Lyndon B. Johnson",d:["Ronald Reagan","Abraham Lincoln","John F. Kennedy"],e:"Johnson: semana (1968). Reagan: la amplió a un mes (1988)."},
+{t:"herencia",q:"¿Qué presidente amplió la celebración a un mes en 1988?",a:"Ronald Reagan",d:["Lyndon B. Johnson","George Washington","Barack Obama"],e:"Ronald Reagan firmó la ley en 1988."},
+{t:"herencia",q:"¿Qué día importante cae dentro de este mes?",a:"El 12 de octubre (Día de la Raza / Día de la Hispanidad)",d:["El 2 de noviembre","El 25 de diciembre","El 5 de mayo"],e:"El 12 de octubre está dentro del mes."},
+
+/* ---------- Guerra Civil Española ---------- */
+{t:"guerra",q:"¿En qué años fue la Guerra Civil Española?",a:"1936 – 1939",d:["1914 – 1918","1939 – 1945","1898 – 1901"],e:"Empezó en julio de 1936 y terminó en abril de 1939."},
+{t:"guerra",q:"¿Cuáles eran los dos lados?",a:"Los republicanos y los nacionales",d:["Los aztecas y los españoles","Los ingleses y los franceses","Los católicos y los musulmanes"],e:"Republicanos (el gobierno de la República) contra nacionales (los rebeldes)."},
+{t:"guerra",q:"¿Quién era el líder de los nacionales?",a:"Francisco Franco",d:["Pablo Picasso","Jorge Luis Borges","Simón Bolívar"],e:"El general Francisco Franco."},
+{t:"guerra",q:"¿Quién ganó la guerra?",a:"Los nacionales, con Franco",d:["Los republicanos","Nadie, fue un empate","Las Brigadas Internacionales"],e:"Ganaron los nacionales."},
+{t:"guerra",q:"¿Qué pasó después de la guerra?",a:"Franco gobernó España como dictador hasta su muerte en 1975",d:["España se convirtió en república","España perdió su rey para siempre","Picasso fue presidente"],e:"Después de 1975 España volvió a la democracia."},
+{t:"guerra",q:"¿Qué países ayudaron a los nacionales?",a:"La Alemania nazi y la Italia fascista",d:["Francia y Gran Bretaña","México y Argentina","Estados Unidos y Canadá"],e:"Alemania e Italia enviaron aviones y soldados."},
+{t:"guerra",q:"¿Contra qué gobierno se rebelaron los nacionales?",a:"La Segunda República Española",d:["La monarquía de Juan Carlos I","El gobierno de México","La dictadura de Franco"],e:"En 1936 un grupo de militares, entre ellos Franco, se rebeló contra la Segunda República."},
+{t:"guerra",q:"¿Qué eran las Brigadas Internacionales?",a:"Voluntarios de muchos países que lucharon por la República",d:["Soldados de Franco","Pintores famosos","Un equipo de fútbol"],e:"Miles de voluntarios extranjeros lucharon por la República."},
+{t:"guerra",q:"¿Por qué es importante estudiar la Guerra Civil?",a:"Para entender la historia de España y el sufrimiento de la guerra",d:["Porque fue una fiesta","Porque fue en México","Porque terminó en 2000"],e:"Explica la dictadura y la historia moderna de España."},
+
+/* ---------- Guernica ---------- */
+{t:"guernica",q:"¿Quién pintó Guernica?",a:"Pablo Picasso",d:["Diego Rivera","Salvador Dalí","Frida Kahlo"],e:"Pablo Picasso, pintor español."},
+{t:"guernica",q:"¿En qué año pintó Picasso Guernica?",a:"1937",d:["1936","1945","1975"],e:"Lo pintó en 1937, durante la Guerra Civil."},
+{t:"guernica",q:"¿Qué evento representa el cuadro?",a:"El bombardeo de la ciudad de Guernica, en el País Vasco",d:["El Día de los Muertos","La independencia de México","Una corrida de toros"],e:"Guernica fue bombardeada el 26 de abril de 1937."},
+{t:"guernica",q:"¿Quiénes bombardearon Guernica?",a:"Aviones alemanes e italianos que apoyaban a Franco",d:["Los republicanos","Aviones franceses","Los aztecas"],e:"La Legión Cóndor alemana, con ayuda italiana."},
+{t:"guernica",q:"¿Qué colores usa el cuadro?",a:"Negro, blanco y gris",d:["Rojo, amarillo y azul","Naranja y morado","Verde y dorado"],e:"Los colores oscuros expresan tristeza y horror."},
+{t:"guernica",q:"¿Dónde está Guernica hoy?",a:"En el Museo Reina Sofía, en Madrid",d:["En el Museo del Prado","En el Louvre de París","En el MoMA de Nueva York"],e:"Está en el Museo Reina Sofía de Madrid."},
+{t:"guernica",q:"¿Para qué evento pintó Picasso Guernica?",a:"Para la Exposición Internacional de París de 1937",d:["Para los Juegos Olímpicos","Para una boda real","Para el Día de los Muertos"],e:"Se exhibió en el pabellón de la República Española en París."},
+{t:"guernica",q:"¿Qué figuras aparecen en Guernica?",a:"Un toro, un caballo herido y una madre con su hijo",d:["Un barco y una playa","Un rey y una reina","Calaveras de azúcar"],e:"Otras figuras: una lámpara/bombilla y un soldado con una espada rota."},
+{t:"guernica",q:"¿Por qué estuvo Guernica muchos años en Nueva York y no en España?",a:"Picasso no quería que el cuadro volviera a España mientras no hubiera democracia",d:["Porque España no tenía museos","Porque Franco lo compró","Porque se perdió en la guerra"],e:"Llegó a España en 1981, después de la muerte de Franco."},
+{t:"guernica",q:"¿Por qué es importante estudiar Guernica?",a:"Es un símbolo mundial contra la guerra que muestra el sufrimiento de los civiles",d:["Porque es el cuadro más pequeño de Picasso","Porque celebra la victoria de Franco","Porque representa el Día de los Muertos"],e:"Une arte e historia: el bombardeo de 1937 y el mensaje contra la guerra."},
+{t:"guernica",q:"¿Cuál es el estilo del cuadro?",a:"Cubismo",d:["Impresionismo","Realismo fotográfico","Arte prehispánico"],e:"Picasso es uno de los creadores del cubismo."},
+{t:"guernica",q:"¿Cuál es el mensaje principal de Guernica?",a:"El horror de la guerra y el sufrimiento de los civiles",d:["La alegría de una fiesta","La belleza del campo","La victoria de Franco"],e:"Es un símbolo mundial contra la guerra."},
+
+/* ---------- El otro ---------- */
+{t:"elotro",q:"¿Quién escribió «El otro»?",a:"Jorge Luis Borges",d:["Pablo Picasso","Gabriel García Márquez","Carrie Toth"],e:"Jorge Luis Borges, escritor argentino."},
+{t:"elotro",q:"¿De qué país era Borges?",a:"Argentina",d:["España","México","Chile"],e:"Borges nació en Buenos Aires, Argentina."},
+{t:"elotro",q:"¿Quiénes se encuentran en el cuento?",a:"Borges viejo y Borges joven",d:["Borges y su padre","Dos hermanos gemelos","Borges y Picasso"],e:"La misma persona en dos edades diferentes."},
+{t:"elotro",q:"¿Dónde están sentados?",a:"En un banco junto a un río",d:["En un café de Madrid","En un tren","En una biblioteca"],e:"El viejo cree que está en Cambridge (1969); el joven cree que está en Ginebra (1918)."},
+{t:"elotro",q:"¿De qué hablan los dos?",a:"De su familia, de libros y del futuro",d:["De fútbol","De la Guerra Civil","Del Día de los Muertos"],e:"Hablan de su vida, su familia y la literatura."},
+{t:"elotro",q:"¿Cómo explica el Borges viejo el encuentro al final?",a:"Fue real para él, pero el joven lo soñó y por eso pudo olvidarlo",d:["Fue un truco de un mago","Los dos murieron en el río","Fue una película"],e:"El viejo estaba despierto; el joven estaba soñando."},
+{t:"elotro",q:"¿Cuáles son los temas principales del cuento?",a:"El tiempo, la identidad y el sueño",d:["La comida y la música","El deporte y la amistad","El dinero y el trabajo"],e:"El doble, el tiempo y la frontera entre el sueño y la realidad."},
+
+/* ---------- La llorona ---------- */
+{t:"llorona",q:"¿Qué tipo de texto es «La llorona»?",a:"Una leyenda",d:["Una novela de ciencia ficción","Un poema de amor","Una noticia"],e:"Es una leyenda tradicional de México y Latinoamérica."},
+{t:"llorona",q:"¿Qué grita la Llorona?",a:"«¡Ay, mis hijos!»",d:["«¡Viva México!»","«¡Feliz Navidad!»","«¡Ayúdame, mamá!»"],e:"Llora y busca a sus hijos."},
+{t:"llorona",q:"¿Dónde aparece la Llorona, según la leyenda?",a:"Cerca de ríos y lagos, de noche",d:["En la escuela, de día","En el desierto, al mediodía","En un museo"],e:"Aparece de noche cerca del agua."},
+{t:"llorona",q:"¿Qué le pasó a la mujer de la leyenda?",a:"Perdió a sus hijos en el río y ahora su espíritu los busca llorando",d:["Ganó la lotería","Se fue a vivir a España","Pintó un cuadro famoso"],e:"Después de la tragedia, su espíritu sigue buscando a sus hijos."},
+{t:"llorona",q:"¿Para qué cuentan los padres esta leyenda?",a:"Para advertir a los niños que no salgan de noche ni vayan solos al río",d:["Para celebrar un cumpleaños","Para enseñar matemáticas","Para vender comida"],e:"Es una leyenda con un mensaje de advertencia."},
+
+/* ---------- La hija del sastre ---------- */
+{t:"sastre",q:"¿Cómo se llama la protagonista de «La hija del sastre»?",a:"Emilia",d:["María","Frida","Lucía"],e:"Emilia Matamoros."},
+{t:"sastre",q:"¿Qué es un sastre?",a:"Una persona que hace ropa (tailor)",d:["Un soldado","Un pintor","Un maestro"],e:"El sastre hace y arregla ropa."},
+{t:"sastre",q:"¿En qué época ocurre la historia?",a:"En España, durante la dictadura de Franco",d:["En México, durante el Día de los Muertos","En Argentina en 2020","En Estados Unidos en 1776"],e:"La familia de Emilia es republicana y vive bajo el gobierno de Franco."},
+{t:"sastre",q:"¿Qué secreto guarda Emilia?",a:"Que su padre, antiguo capitán republicano, se esconde",d:["Que tiene un perro","Que es una princesa","Que pintó Guernica"],e:"Guardar el secreto protege a su padre y a su familia."},
+{t:"sastre",q:"¿Qué trabajo hace Emilia para ayudar a su familia?",a:"Trabaja como costurera (seamstress)",d:["Trabaja como maestra","Trabaja en un restaurante","Trabaja como periodista"],e:"Cose ropa para ganar dinero para su familia."},
+{t:"sastre",q:"¿Por qué es peligrosa la situación de la familia?",a:"Porque eran republicanos y el gobierno de Franco perseguía a los republicanos",d:["Porque no tenían comida para el perro","Porque vivían cerca de un río","Porque eran muy ricos"],e:"Después de la guerra, los republicanos corrían peligro."}
+];
+
+/* ---------- Reading passages (also used in Simulacro) ---------- */
+const READINGS = [
+{id:"r1", title:"Mi abuelo y el Día de los Muertos",
+ text:`Cuando yo tenía ocho años, mi familia y yo vivíamos en Oaxaca, México. Todos los años, a finales de octubre, mi abuela preparaba pan de muerto y mi madre compraba flores de cempasúchil en el mercado. Mi abuelo había muerto dos años antes, así que ese año hicimos una ofrenda especial para él. Pusimos su foto, un plato de mole, porque era su comida favorita, y una taza de chocolate caliente. El 2 de noviembre fuimos al cementerio. Limpiamos su tumba, la decoramos con flores y velas, y mi tío tocó la guitarra. No estábamos tristes; contábamos historias divertidas de mi abuelo y nos reíamos mucho.`,
+ qs:[
+  {q:"¿Cuántos años tenía el narrador?",a:"Ocho años",d:["Dos años","Diez años","Dieciocho años"]},
+  {q:"¿Qué pusieron en la ofrenda?",a:"Una foto, mole y chocolate caliente",d:["Juguetes y dulces de Halloween","Solo flores blancas","Un cuadro de Picasso"]},
+  {q:"¿Por qué pusieron mole en la ofrenda?",a:"Porque era la comida favorita del abuelo",d:["Porque era barato","Porque el narrador lo preparó","Porque es obligatorio"]},
+  {q:"¿Cómo se sentía la familia en el cementerio?",a:"Alegre; contaban historias y se reían",d:["Muy asustada","Enojada con el tío","Aburrida"]}
+ ]},
+{id:"r2", title:"Un correo desde Madrid",
+ text:`Querida Ana: ¡Hola desde Madrid! Ayer mi clase visitó el Museo Reina Sofía y por fin vi Guernica. Es enorme: ocupa toda una pared. Antes de entrar, nuestra guía nos explicó que Picasso lo pintó en 1937, después del bombardeo de un pueblo del País Vasco. Mientras ella hablaba, yo miraba el caballo y la madre que grita con su bebé. Me sentí muy triste, pero también entendí por qué el cuadro es tan importante. Por la tarde, comimos churros con chocolate y caminamos por el Parque del Retiro. Hacía frío, pero el cielo estaba azul. ¡Mañana vamos a Toledo! Un abrazo, Sofía`,
+ qs:[
+  {q:"¿Dónde vio Sofía el cuadro Guernica?",a:"En el Museo Reina Sofía",d:["En el Museo del Prado","En Toledo","En el Parque del Retiro"]},
+  {q:"Según la guía, ¿cuándo pintó Picasso el cuadro?",a:"En 1937",d:["En 1936","En 1975","Ayer"]},
+  {q:"¿Cómo se sintió Sofía frente al cuadro?",a:"Triste",d:["Aburrida","Muy contenta","Enojada"]},
+  {q:"¿Qué tiempo hacía por la tarde?",a:"Hacía frío, pero el cielo estaba azul",d:["Hacía calor y llovía","Nevaba mucho","Hacía viento y estaba nublado"]}
+ ]},
+{id:"r3", title:"La celebración de la escuela",
+ text:`El mes pasado, nuestra escuela celebró el Mes de la Herencia Hispana. Cada clase escogió un país hispanohablante. Mi clase escogió Guatemala porque su independencia se celebra el 15 de septiembre, el primer día de la celebración. Preparamos un cartel con la bandera, el quetzal (el pájaro nacional) y fotos de los mercados de Chichicastenango. El viernes hubo una feria en el gimnasio: los estudiantes bailaron cumbia y salsa, y los padres trajeron tamales, empanadas y arroz con leche. Al final, la directora dio un discurso sobre las contribuciones de los hispanos en los Estados Unidos.`,
+ qs:[
+  {q:"¿Qué país escogió la clase del narrador?",a:"Guatemala",d:["México","Chile","España"]},
+  {q:"¿Por qué escogieron ese país?",a:"Porque su independencia es el 15 de septiembre",d:["Porque es el país más grande","Porque la directora es de allí","Porque no había otro"]},
+  {q:"¿Qué hicieron los estudiantes en la feria?",a:"Bailaron cumbia y salsa",d:["Pintaron murales","Jugaron al fútbol","Leyeron La llorona"]},
+  {q:"¿Quién dio un discurso al final?",a:"La directora",d:["Un estudiante","El presidente","Un padre"]}
+ ]}
+];
+READINGS.push({id:"r4", title:"Un secreto en la sastrería",
+ text:`En 1940, en un pueblo de España, vivía un joven llamado Pablo. Su tío era sastre y tenía una pequeña tienda en la plaza. Una noche, Pablo oyó ruidos en el sótano de la tienda. Bajó despacio y vio a un hombre que comía pan en silencio. Era un amigo de su tío que había luchado por la República y ahora se escondía de los soldados. Su tío le dijo: «Si alguien pregunta, no viste nada». Desde ese día, Pablo guardó el secreto, aunque tenía mucho miedo.`,
+ qs:[
+  {q:"¿Qué trabajo tenía el tío de Pablo?",a:"Era sastre",d:["Era soldado","Era pintor","Era maestro"]},
+  {q:"¿Qué vio Pablo en el sótano?",a:"A un hombre que comía pan",d:["A un perro","A unos soldados","A su tío dormido"]},
+  {q:"¿Por qué se escondía el hombre?",a:"Había luchado por la República",d:["Había robado pan","No tenía casa","Estaba enfermo"]},
+  {q:"¿Cómo se sentía Pablo al guardar el secreto?",a:"Tenía mucho miedo",d:["Estaba muy alegre","Estaba aburrido","Estaba enojado con su tío"]}
+ ]});
+READINGS.forEach(r=>r.qs.forEach(q=>{q.t="lectura"; q.passage=r.id; q.e="Busca la respuesta en el texto: «"+r.title+"»."}));
+
+/* ---------- Listening passages (read aloud by the browser) ---------- */
+const LISTEN = [
+{id:"l1", title:"Mi rutina", text:`Me llamo Daniel. Durante la semana me despierto a las seis, pero no me levanto hasta las seis y cuarto. Primero me ducho y me visto. Después desayuno cereal con mi hermana. Ella siempre se peina en el coche porque se levanta tarde. Los sábados duermo hasta las diez y por la tarde juego al fútbol con mis amigos.`,
+ qs:[
+  {q:"¿A qué hora se despierta Daniel durante la semana?",a:"A las seis",d:["A las seis y cuarto","A las diez","A las siete"]},
+  {q:"¿Qué hace Daniel primero?",a:"Se ducha",d:["Desayuna","Juega al fútbol","Se peina en el coche"]},
+  {q:"¿Por qué se peina la hermana en el coche?",a:"Porque se levanta tarde",d:["Porque no tiene espejo","Porque le gusta","Porque es sábado"]},
+  {q:"¿Qué hace Daniel los sábados por la tarde?",a:"Juega al fútbol",d:["Duerme","Estudia","Va al museo"]}
+ ]},
+{id:"l2", title:"Cuando era pequeña", text:`Cuando yo era pequeña, vivía en un pueblo cerca de un río. Mi casa era pequeña, pero tenía un jardín muy bonito. Todas las tardes, mi abuela me contaba leyendas. Mi favorita era La llorona, aunque me daba un poco de miedo. Por eso, nunca iba sola al río por la noche. Un día, cuando tenía nueve años, mi familia se mudó a la ciudad y todo cambió.`,
+ qs:[
+  {q:"¿Dónde vivía la narradora?",a:"En un pueblo cerca de un río",d:["En una ciudad grande","En una montaña","En Madrid"]},
+  {q:"¿Qué hacía su abuela todas las tardes?",a:"Le contaba leyendas",d:["Cocinaba pan de muerto","Trabajaba en el jardín","Veía la televisión"]},
+  {q:"¿Por qué no iba sola al río por la noche?",a:"Porque la leyenda de la Llorona le daba miedo",d:["Porque hacía frío","Porque su padre no la dejaba","Porque estaba lejos"]},
+  {q:"¿Qué pasó cuando tenía nueve años?",a:"Su familia se mudó a la ciudad",d:["Su abuela murió","Conoció a Borges","Ganó un premio"]}
+ ]},
+{id:"l4", title:"El Mes de la Herencia Hispana", text:`Hola, soy la profesora Ruiz. El Mes de la Herencia Hispana empieza el 15 de septiembre y termina el 15 de octubre. Este año, nuestra escuela va a tener una feria el último viernes de septiembre. Cada estudiante va a traer un plato típico de un país hispano. Yo voy a preparar arepas, porque mi familia es de Venezuela. Además, el grupo de baile va a presentar una cumbia colombiana.`,
+ qs:[
+  {q:"¿Cuándo termina el Mes de la Herencia Hispana?",a:"El 15 de octubre",d:["El 15 de septiembre","El 30 de septiembre","El 12 de octubre"]},
+  {q:"¿Qué va a traer cada estudiante?",a:"Un plato típico de un país hispano",d:["Una bandera","Un libro","Un disfraz"]},
+  {q:"¿De dónde es la familia de la profesora?",a:"De Venezuela",d:["De Colombia","De México","De España"]},
+  {q:"¿Qué va a presentar el grupo de baile?",a:"Una cumbia colombiana",d:["Un flamenco","Una salsa cubana","Un tango"]}
+ ]},
+{id:"l5", title:"La ofrenda de Lucía", text:`El año pasado, Lucía y su madre hicieron una ofrenda para su bisabuelo. Pusieron su foto en el centro, rodeada de flores de cempasúchil y velas. Como a él le encantaba el café, pusieron una taza de café de olla y pan de muerto. Lucía también escribió una carta y la puso al lado de la foto. Mientras decoraban el altar, su madre le contaba historias de cuando el bisabuelo era joven.`,
+ qs:[
+  {q:"¿Para quién hicieron la ofrenda?",a:"Para el bisabuelo de Lucía",d:["Para la abuela de Lucía","Para un amigo","Para su perro"]},
+  {q:"¿Qué bebida pusieron y por qué?",a:"Café, porque a él le encantaba",d:["Chocolate, porque es tradicional","Agua, porque hacía calor","Leche, porque era para niños"]},
+  {q:"¿Qué puso Lucía al lado de la foto?",a:"Una carta",d:["Una vela","Un dibujo","Una calavera de azúcar"]},
+  {q:"¿Qué hacía la madre mientras decoraban?",a:"Contaba historias del bisabuelo",d:["Cocinaba el pan","Cantaba canciones","Limpiaba la casa"]}
+ ]},
+{id:"l3", title:"Una visita al museo", text:`El sábado pasado fui al museo con mi clase de español. Vimos una exposición sobre la Guerra Civil Española. Aprendimos que la guerra empezó en 1936 y terminó en 1939. Después, vimos una copia grande del cuadro Guernica. Mi amigo Carlos dijo que el toro era su figura favorita. Yo preferí el caballo porque expresa mucho dolor. Al final, compramos postales y volvimos a la escuela en autobús.`,
+ qs:[
+  {q:"¿Cuándo fue la visita al museo?",a:"El sábado pasado",d:["Ayer por la mañana","El lunes pasado","Hace un año"]},
+  {q:"Según el texto, ¿en qué año terminó la guerra?",a:"En 1939",d:["En 1936","En 1937","En 1975"]},
+  {q:"¿Cuál era la figura favorita de Carlos?",a:"El toro",d:["El caballo","La madre","La lámpara"]},
+  {q:"¿Cómo volvieron a la escuela?",a:"En autobús",d:["A pie","En tren","En coche"]}
+ ]}
+];
+
+/* =====================================================================
+   NOTES (Apuntes)
+   ===================================================================== */
+function conjTable(title, verbs){ // verbs: [[label, forms[6]], ...]
+  let h=`<table><tr><th>${title}</th>${verbs.map(v=>`<th>${v[0]}</th>`).join("")}</tr>`;
+  P.forEach((p,i)=>{ h+=`<tr><td${i===4?' class="v"':''}>${p}</td>${verbs.map(v=>`<td${i===4?' class="v"':''}>${v[1][i]}</td>`).join("")}</tr>`; });
+  return h+"</table>";
+}
+const NOTES = {
+interrog:`<table><tr><th>Palabra</th><th>English</th><th>Ejemplo</th></tr>
+<tr><td>¿Qué?</td><td>what</td><td>¿Qué es una ofrenda?</td></tr>
+<tr><td>¿Quién? / ¿Quiénes?</td><td>who</td><td>¿Quiénes son ellos?</td></tr>
+<tr><td>¿Cuál? / ¿Cuáles?</td><td>which / what</td><td>¿Cuál es tu nombre?</td></tr>
+<tr><td>¿Cuándo?</td><td>when</td><td>¿Cuándo es la fiesta?</td></tr>
+<tr><td>¿Dónde?</td><td>where</td><td>¿Dónde está el museo?</td></tr>
+<tr><td>¿Adónde?</td><td>(to) where</td><td>¿Adónde vas?</td></tr>
+<tr><td>¿De dónde?</td><td>from where</td><td>¿De dónde eres?</td></tr>
+<tr><td>¿Cómo?</td><td>how</td><td>¿Cómo estás?</td></tr>
+<tr><td>¿Cuánto/a?</td><td>how much</td><td>¿Cuánto cuesta?</td></tr>
+<tr><td>¿Cuántos/as?</td><td>how many</td><td>¿Cuántas clases tienes?</td></tr>
+<tr><td>¿Por qué?</td><td>why</td><td>¿Por qué estudias?</td></tr>
+<tr><td>¿Para qué?</td><td>for what purpose</td><td>¿Para qué sirve?</td></tr></table>
+<div class="tip"><b>Remember:</b> every question word has an accent. <b>¿Qué es…?</b> asks for a definition; <b>¿Cuál es…?</b> asks for specific information. Before a noun, use <b>qué</b> (¿Qué libro?). <b>Cuánto</b> agrees with the noun (cuántas personas). <b>¿Por qué?</b> = why; <b>porque</b> = because.</div>`,
+
+presente:`<p>Drop <b>-ar / -er / -ir</b> and add:</p>
+${conjTable("",[["-ar (hablar)",regular("hablar","pres")],["-er (comer)",regular("comer","pres")],["-ir (vivir)",regular("vivir","pres")]])}
+<div class="tip">-er and -ir are identical except <b>nosotros</b> (-emos / -imos) and vosotros.</div>
+<p><b>Irregular "yo" forms:</b> hago, pongo, salgo, traigo, tengo, vengo, digo, sé, conozco, veo, doy, voy.</p>
+<p><b>ir:</b> voy, vas, va, vamos, vais, van.</p>`,
+
+ser:`${conjTable("",[["ser",["soy","eres","es","somos","sois","son"]]])}
+<p><b>Use ser for DOCTOR:</b></p>
+<ul><li><b>D</b>escription — <span class="ex">Ella es alta y simpática.</span></li>
+<li><b>O</b>ccupation — <span class="ex">Somos estudiantes.</span></li>
+<li><b>C</b>haracteristic — <span class="ex">Guernica es un cuadro famoso.</span></li>
+<li><b>T</b>ime &amp; dates — <span class="ex">Son las tres. Hoy es lunes.</span></li>
+<li><b>O</b>rigin — <span class="ex">Borges es de Argentina.</span></li>
+<li><b>R</b>elationship — <span class="ex">Ella es mi prima.</span></li></ul>
+<div class="tip">Also: where an <b>event</b> takes place → <b>ser</b> (La fiesta es en mi casa).</div>`,
+
+estar:`${conjTable("",[["estar",["estoy","estás","está","estamos","estáis","están"]]])}
+<p><b>Use estar for PLACE:</b></p>
+<ul><li><b>P</b>osition — <span class="ex">Está sentado.</span></li>
+<li><b>L</b>ocation — <span class="ex">Madrid está en España.</span></li>
+<li><b>A</b>ction (in progress) — <span class="ex">Estoy estudiando.</span></li>
+<li><b>C</b>ondition — <span class="ex">La sopa está fría.</span></li>
+<li><b>E</b>motion — <span class="ex">Estamos nerviosos.</span></li></ul>
+<div class="tip">Watch the accents: est<b>á</b>s, est<b>á</b>, est<b>á</b>n.</div>`,
+
+eie:`<p>"Boot verbs": the stem changes in yo, tú, él, ellos — <b>not</b> in nosotros/vosotros. The <b>last</b> e of the stem changes.</p>
+${conjTable("",[["querer",stemChangePresent("querer","e","ie")],["preferir",stemChangePresent("preferir","e","ie")]])}
+<p><b>Common e→ie:</b> querer, pensar, empezar, comenzar, preferir, entender, cerrar, perder, despertar(se), sentir, divertirse, tener (tengo), venir (vengo).</p>`,
+
+ei:`<p>Only <b>-ir</b> verbs. Same boot shape (no change in nosotros/vosotros).</p>
+${conjTable("",[["pedir",stemChangePresent("pedir","e","i")],["seguir",stemChangePresent("seguir","e","i","sigo")]])}
+<p><b>Common e→i:</b> pedir, servir, repetir, seguir (sigo), vestir(se), competir, decir (digo).</p>`,
+
+oue:`${conjTable("",[["poder",stemChangePresent("poder","o","ue")],["dormir",stemChangePresent("dormir","o","ue")],["jugar (u→ue)",stemChangePresent("jugar","u","ue")]])}
+<p><b>Common o→ue:</b> poder, dormir, volver, almorzar, encontrar, contar, recordar, costar, acostarse, morir. <b>jugar</b> is the only u→ue verb.</p>`,
+
+reflex:`<p>The subject does the action to <b>itself</b>. The pronoun matches the subject:</p>
+${conjTable("",[["levantarse",reflexive(regular("levantar","pres"))],["acostarse (o→ue)",reflexive(stemChangePresent("acostar","o","ue"))]])}
+<ul><li>Pronoun goes <b>before</b> the conjugated verb: <span class="ex">Me ducho.</span></li>
+<li>Or <b>attached</b> to an infinitive: <span class="ex">Voy a ducharme. / Me voy a duchar.</span></li>
+<li>Body parts use <b>el/la/los</b>, not mi: <span class="ex">Me cepillo los dientes.</span></li></ul>
+<p><b>Common:</b> despertarse (ie), levantarse, ducharse, bañarse, cepillarse, peinarse, vestirse (i), ponerse (me pongo), acostarse (ue), divertirse (ie), llamarse.</p>`,
+
+serestar:`<table><tr><th>SER = DOCTOR</th><th>ESTAR = PLACE</th></tr>
+<tr><td>Description, Occupation, Characteristic, Time/date, Origin, Relationship (+ location of events)</td><td>Position, Location, Action in progress, Condition, Emotion</td></tr></table>
+<p><b>Meaning changes:</b></p>
+<table><tr><th></th><th>con ser</th><th>con estar</th></tr>
+<tr><td>aburrido</td><td>boring</td><td>bored</td></tr>
+<tr><td>listo</td><td>smart</td><td>ready</td></tr>
+<tr><td>rico</td><td>rich</td><td>delicious</td></tr>
+<tr><td>verde</td><td>green (color)</td><td>unripe</td></tr>
+<tr><td>malo</td><td>bad (person)</td><td>sick</td></tr></table>`,
+
+pret:`<p>Completed actions at a specific time.</p>
+${conjTable("",[["-ar (hablar)",regular("hablar","pret")],["-er (comer)",regular("comer","pret")],["-ir (vivir)",regular("vivir","pret")]])}
+<div class="tip">Accents matter: <b>hablo</b> (I speak) vs. <b>habló</b> (he spoke). Tú ends in <b>-aste / -iste</b> — never "-astes".</div>
+<p><b>Trigger words:</b> ayer, anoche, anteayer, el año pasado, la semana pasada, una vez, de repente, en 1937.</p>
+<p><b>Stem-changing -ar and -er verbs do NOT change in the preterite</b> (pensé, volví, jugué).</p>`,
+
+juicey:`<p>Irregular preterite groups. Irregular stems take <b>no accents</b>.</p>
+<p><b>J</b> — dij- (decir), traj- (traer), conduj- (conducir), produj-, traduj- → endings <b>-e, -iste, -o, -imos, -eron</b>.</p>
+${conjTable("",[["decir",juiceyForms("J","decir")]])}
+<p><b>U</b> — tuv- (tener), estuv- (estar), pud- (poder), pus- (poner), sup- (saber), anduv- (andar)<br>
+<b>I</b> — hic- (hacer → <b>hizo</b>), quis- (querer), vin- (venir)<br>
+→ endings <b>-e, -iste, -o, -imos, -ieron</b>.</p>
+${conjTable("",[["tener",juiceyForms("U","tener")],["hacer",juiceyForms("I","hacer")]])}
+<p><b>C</b> — -car / -gar / -zar change only in <b>yo</b>: busqué, jugué, empecé (toqué, llegué, almorcé, pagué).</p>
+<p><b>E</b> — -ir stem-changers change only in <b>él/ella/usted</b> and <b>ellos</b>: e→i (pidió, pidieron; sirvió) and o→u (durmió, durmieron).</p>
+<p><b>Y</b> — i → y in él and ellos: leyó, leyeron; creyó; oyó; cayó; construyó.</p>
+${conjTable("",[["leer",JUICEY.Y.verbs.leer],["pedir",juiceyForms("E","pedir")],["dormir",juiceyForms("E","dormir")]])}
+<p><b>Specials:</b> ser/ir → fui, fuiste, fue, fuimos, fueron · dar → di, diste, dio, dimos, dieron · ver → vi, viste, vio, vimos, vieron.</p>
+<div class="tip">If your class chart groups or labels a letter differently, follow your class notes — the verb forms are the same.</div>`,
+
+imperf:`<p>"Was ___ing", "used to ___", "would ___ (habitually)". <b>No stem changes!</b></p>
+${conjTable("",[["-ar (hablar)",regular("hablar","imp")],["-er (comer)",regular("comer","imp")],["-ir (vivir)",regular("vivir","imp")]])}
+<div class="tip">-ar: only nosotros has an accent (-ábamos). -er/-ir: every form has í.</div>`,
+
+imperfirr:`<p>Only <b>three</b> irregular verbs:</p>
+${conjTable("",[["ser",["era","eras","era","éramos","erais","eran"]],["ir",["iba","ibas","iba","íbamos","ibais","iban"]],["ver",["veía","veías","veía","veíamos","veíais","veían"]]])}
+<p>Also: <b>hay → había</b> (there was / there were).</p>`,
+
+platewracf:`<p>Use the imperfect for background and description. Uses of the imperfect:</p>
+<ul>
+<li><b>Physical description &amp; personality</b> — <span class="ex">Era alto y simpático.</span></li>
+<li><b>Location</b> (where someone was) — <span class="ex">Estábamos en la playa.</span></li>
+<li><b>Age</b> — <span class="ex">Tenía diez años.</span></li>
+<li><b>Time</b> (clock time) — <span class="ex">Eran las ocho.</span></li>
+<li><b>Emotions</b> — <span class="ex">Estaba nerviosa.</span></li>
+<li><b>Weather</b> — <span class="ex">Hacía frío. Llovía.</span></li>
+<li><b>Repeated / habitual actions</b> — <span class="ex">Siempre jugábamos al fútbol.</span></li>
+<li><b>Actions in progress</b> (was ___ing) — <span class="ex">Yo leía cuando…</span></li>
+<li><b>Characteristics / conditions</b> of people, places, things — <span class="ex">La casa era grande.</span></li>
+<li><b>Feelings, thoughts &amp; wants</b> — <span class="ex">Quería ir. Pensaba que…</span></li>
+</ul>
+<div class="tip">These match the P-L-A-T-E-W-R-A-C-F categories. If your class notes word a letter differently, use your notes — the rule is the same: <b>background and description → imperfecto</b>.</div>`,
+
+pretimp:`<table><tr><th>Pretérito</th><th>Imperfecto</th></tr>
+<tr><td>Completed action, specific time</td><td>Habit / repeated action</td></tr>
+<tr><td>Beginning or end of an event</td><td>Background: time, weather, age, place</td></tr>
+<tr><td>A series of events (primero…, luego…)</td><td>Description &amp; emotions</td></tr>
+<tr><td>The interruption</td><td>The ongoing action that gets interrupted</td></tr>
+<tr><td>ayer, anoche, una vez, de repente, el año pasado</td><td>siempre, todos los días, de niño, mientras, a menudo</td></tr></table>
+<p><span class="ex">Yo <b>dormía</b> (imperfecto) cuando el teléfono <b>sonó</b> (pretérito).</span></p>
+<div class="tip">Think of a movie: the <b>imperfect</b> sets the scene; the <b>preterite</b> moves the story forward.</div>`,
+
+muertos:`<ul><li><b>Fecha:</b> 1 y 2 de noviembre (1 = los niños / angelitos; 2 = los adultos).</li>
+<li><b>Dónde:</b> sobre todo en México.</li>
+<li><b>Origen:</b> mezcla de tradiciones indígenas (aztecas) y católicas.</li>
+<li><b>Qué hacen:</b> preparan una <b>ofrenda</b> (altar) con fotos, la comida favorita del difunto, velas, agua, papel picado y flores de <b>cempasúchil</b>; comen <b>pan de muerto</b> y <b>calaveras de azúcar</b>; visitan, limpian y decoran las tumbas en el cementerio.</li>
+<li><b>La Catrina:</b> esqueleto elegante creado por José Guadalupe Posada.</li>
+<li><b>Significado:</b> celebrar la vida y recordar con alegría a los seres queridos. No es Halloween.</li>
+<li><b>UNESCO:</b> Patrimonio Cultural Inmaterial de la Humanidad.</li></ul>
+<div class="tip"><b>¿Por qué es importante?</b> Muestra cómo una cultura ve la muerte como parte de la vida y mantiene viva la memoria de la familia.</div>`,
+
+herencia:`<ul><li><b>Fecha:</b> del 15 de septiembre al 15 de octubre, en los <b>Estados Unidos</b>.</li>
+<li><b>15 de septiembre:</b> independencia de Costa Rica, El Salvador, Guatemala, Honduras y Nicaragua (1821).</li>
+<li><b>16 de septiembre:</b> México. <b>18 de septiembre:</b> Chile.</li>
+<li><b>12 de octubre:</b> Día de la Raza / Día de la Hispanidad.</li>
+<li><b>Historia:</b> empezó como una semana en 1968 y se amplió a un mes en 1988.</li>
+<li><b>Qué hacen:</b> festivales, música, bailes, comida, arte y celebraciones en escuelas y comunidades.</li></ul>
+<div class="tip"><b>¿Por qué es importante?</b> Honra la historia, la cultura y las contribuciones de los hispanos y latinos en los Estados Unidos.</div>`,
+
+guerra:`<ul><li><b>Fechas:</b> 1936 – 1939.</li>
+<li><b>Lados:</b> los <b>republicanos</b> (el gobierno de la Segunda República) contra los <b>nacionales</b> (rebeldes, dirigidos por el general <b>Francisco Franco</b>).</li>
+<li><b>Ayuda extranjera:</b> Alemania nazi e Italia fascista ayudaron a Franco; las <b>Brigadas Internacionales</b> (voluntarios de muchos países) lucharon por la República.</li>
+<li><b>Resultado:</b> ganaron los nacionales. Franco fue dictador hasta su muerte en <b>1975</b>; después, España volvió a la democracia.</li>
+<li><b>Guernica</b> (1937): una ciudad bombardeada durante la guerra.</li></ul>
+<div class="tip"><b>¿Por qué es importante?</b> Ayuda a entender la historia moderna de España, la dictadura y el sufrimiento de los civiles en una guerra. Es el contexto de <i>La hija del sastre</i>.</div>`,
+
+guernica:`<ul><li><b>Pintor:</b> Pablo Picasso (español). <b>Año:</b> 1937.</li>
+<li><b>Evento:</b> el bombardeo de la ciudad de Guernica, en el País Vasco, el 26 de abril de 1937, por aviones alemanes e italianos que apoyaban a Franco.</li>
+<li><b>Para qué:</b> la Exposición Internacional de París de 1937 (pabellón de la República Española).</li>
+<li><b>Estilo:</b> cubismo. <b>Colores:</b> negro, blanco y gris.</li>
+<li><b>Figuras:</b> un toro, un caballo herido, una madre que grita con su hijo muerto, una lámpara/bombilla, un soldado con una espada rota.</li>
+<li><b>Dónde está hoy:</b> Museo Reina Sofía, Madrid.</li></ul>
+<div class="tip"><b>¿Por qué es importante?</b> Es uno de los símbolos más famosos del mundo contra la guerra.</div>`,
+
+elotro:`<ul><li><b>Autor:</b> Jorge Luis Borges (Argentina).</li>
+<li><b>Resumen:</b> Borges, ya viejo, está sentado en un banco junto a un río y se encuentra con su "otro" yo, un Borges joven. El viejo cree que está en Cambridge en 1969; el joven cree que está en Ginebra en 1918. Hablan de su familia, de libros y del futuro.</li>
+<li><b>Final:</b> el viejo piensa que el encuentro fue real, pero que el joven lo soñó, y por eso el joven pudo olvidarlo.</li>
+<li><b>Temas:</b> el doble, el tiempo, la identidad, el sueño y la realidad.</li></ul>`,
+
+llorona:`<ul><li><b>Tipo:</b> leyenda tradicional de México y Latinoamérica.</li>
+<li><b>Resumen:</b> una mujer, triste y desesperada porque su esposo la abandonó, pierde a sus hijos en el río. Su espíritu ahora camina de noche cerca de ríos y lagos, llorando: «¡Ay, mis hijos!»</li>
+<li><b>Propósito:</b> advertir a los niños que no salgan de noche ni vayan solos al agua.</li>
+<li><b>Temas:</b> la culpa, el amor de madre, el miedo, la tradición oral.</li></ul>`,
+
+sastre:`<ul><li><b>Autora:</b> Carrie Toth.</li>
+<li><b>Protagonista:</b> Emilia Matamoros, la hija de un <b>sastre</b> (persona que hace ropa).</li>
+<li><b>Época:</b> España durante la dictadura de Franco, después de la Guerra Civil.</li>
+<li><b>Resumen:</b> la familia de Emilia es republicana. Su padre, antiguo capitán del ejército republicano, tiene que esconderse. Emilia trabaja como <b>costurera</b> para mantener a su familia y debe guardar un secreto que protege a su padre.</li>
+<li><b>Temas:</b> los secretos, la familia, el valor, el peligro de vivir bajo una dictadura.</li></ul>`,
+
+vocab:`<table><tr><th>Español</th><th>English</th></tr><tr><td>la ofrenda</td><td>an altar with offerings</td></tr><tr><td>el difunto</td><td>a person who has died</td></tr><tr><td>la vela</td><td>a candle</td></tr><tr><td>la tumba</td><td>a grave / tomb</td></tr><tr><td>la calavera</td><td>a skull</td></tr><tr><td>recordar</td><td>to remember</td></tr><tr><td>la herencia</td><td>heritage</td></tr><tr><td>el desfile</td><td>a parade</td></tr><tr><td>la independencia</td><td>independence</td></tr><tr><td>la guerra</td><td>war</td></tr><tr><td>el ejército</td><td>the army</td></tr><tr><td>la dictadura</td><td>a dictatorship</td></tr><tr><td>el bombardeo</td><td>a bombing</td></tr><tr><td>el cuadro</td><td>a painting</td></tr><tr><td>el pintor</td><td>the painter</td></tr><tr><td>el sastre</td><td>a tailor</td></tr><tr><td>la costurera</td><td>a seamstress</td></tr><tr><td>esconderse</td><td>to hide</td></tr><tr><td>guardar un secreto</td><td>to keep a secret</td></tr><tr><td>la leyenda</td><td>a legend</td></tr><tr><td>llorar</td><td>to cry</td></tr><tr><td>el río</td><td>the river</td></tr><tr><td>el espíritu</td><td>the spirit / ghost</td></tr><tr><td>advertir</td><td>to warn</td></tr><tr><td>el banco (en «El otro»)</td><td>a bench</td></tr><tr><td>el sueño</td><td>a dream (also: sleepiness)</td></tr><tr><td>la noticia</td><td>a news story</td></tr><tr><td>el presentador</td><td>the news anchor / host</td></tr></table>`,
+
+lectura:`<p>Practice in the <b>🎧 Escuchar y leer</b> tab. Strategies:</p>
+<ul><li>Read the questions <b>first</b>, then the text.</li>
+<li>Look for time words (ayer, cuando era niño) to follow the story.</li>
+<li>Answers are usually paraphrased — look for the same idea, not the same words.</li></ul>`
+};
+
+/* =====================================================================
+   UI
+   ===================================================================== */
+const main = document.getElementById("main");
+const esc = s => String(s);
+function setView(v){
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on", b.dataset.view===v));
+  stopSpeech(); window.scrollTo(0,0);
+  ({apuntes:viewNotes, practica:viewPractice, simulacro:viewExam, escuchar:viewListen, errores:viewErrors})[v]();
+}
+document.getElementById("nav").addEventListener("click", e=>{ const b=e.target.closest("button"); if(b) setView(b.dataset.view); });
+
+function groups(){ const g={}; TOPICS.forEach(t=>{(g[t.g]=g[t.g]||[]).push(t)}); return g; }
+
+function viewNotes(){
+  let h=`<p class="muted">Toca un tema para abrir los apuntes. Luego practica ese tema en ✏️ Práctica.</p>`;
+  const g=groups();
+  for (const k in g){ h+=`<div class="group-title">${k}</div>`;
+    g[k].forEach(t=>{ h+=`<details class="note"><summary>${t.name}</summary><div class="body">${NOTES[t.id]||""}
+      ${t.id!=="lectura"?`<button class="btn alt" onclick="startTopic('${t.id}')">Practicar este tema →</button>`:""}</div></details>`; });
+  }
+  main.innerHTML=h;
+}
+
+function badge(id){ const b=STATE.best[id]; if(b==null) return `<span class="badge">nuevo</span>`;
+  const c=b>=90?"good":b>=70?"mid":"low"; return `<span class="badge ${c}">mejor: ${b}%</span>`; }
+
+function viewPractice(){
+  let h=`<p class="muted">10 preguntas por ronda. Las preguntas de conjugación cambian cada vez.</p>
+  <div class="card"><b>Mezclas rápidas</b><div class="chips" style="margin-top:8px">
+  <button class="chip" onclick="startMix('Gramática')">Toda la gramática</button>
+  <button class="chip" onclick="startMix('Cultura')">Toda la cultura</button>
+  <button class="chip" onclick="startMix('Lecturas')">Todas las lecturas</button>
+  <button class="chip" onclick="startTopic('vocab')">Vocabulario</button></div></div>`;
+  const g=groups();
+  for (const k in g){ h+=`<div class="group-title">${k}</div>`;
+    g[k].forEach(t=>{ h+=`<div class="topic-row" onclick="startTopic('${t.id}')"><span>${t.name}</span>${badge(t.id)}</div>`; }); }
+  main.innerHTML=h;
+}
+
+/* ---------- building quizzes ---------- */
+function bankFor(id){ return BANK.filter(q=>q.t===id); }
+function readingQs(){ return READINGS.flatMap(r=>r.qs); }
+function makeQs(id, n){
+  if (id==="lectura"){ return shuffle(readingQs()).slice(0,n); }
+  const bank=shuffle(bankFor(id)); const gen=GEN[id];
+  const out=[]; let bi=0;
+  for (let k=0;k<n;k++){
+    const useGen = gen && (bi>=bank.length || k%2===1);
+    if (useGen) out.push(gen()); else if (bi<bank.length) out.push(bank[bi++]); else break;
+  }
+  return out;
+}
+function startTopic(id){ runQuiz({title:TOPIC[id].name, qs:makeQs(id,10), key:id}); }
+function startMix(group){
+  const ids=TOPICS.filter(t=>t.g===group).map(t=>t.id);
+  let qs=[]; ids.forEach(id=>qs=qs.concat(makeQs(id,3)));
+  runQuiz({title:"Mezcla: "+group, qs:shuffle(qs).slice(0,15)});
+}
+
+/* ---------- quiz runner ---------- */
+let QZ=null;
+function runQuiz(cfg){
+  QZ={...cfg, i:0, right:0, missed:[]};
+  QZ.qs=QZ.qs.map(q=>({...q, opts:shuffle([q.a,...q.d])}));
+  showQ();
+}
+function passageHTML(id){ const r=READINGS.find(x=>x.id===id); return r?`<div class="passage"><b>${r.title}</b><br>${r.text}</div>`:""; }
+function showQ(){
+  const q=QZ.qs[QZ.i], n=QZ.qs.length;
+  main.innerHTML=`<div class="card">
+    <div class="qhead"><span>${QZ.title}</span><span>${QZ.i+1} / ${n}</span></div>
+    <div class="progress"><div style="width:${(QZ.i)/n*100}%"></div></div>
+    ${q.passage?passageHTML(q.passage):""}
+    ${QZ.replay!=null?`<button class="btn alt" onclick="speak(LISTEN[${QZ.replay}].text,0.9)">▶︎ Escuchar otra vez</button><br>`:""}
+    ${q.tag?`<span class="tag">${q.tag}</span>`:`<span class="tag">${TOPIC[q.t]?TOPIC[q.t].name:""}</span>`}
+    <div class="qtext">${q.q}</div>
+    <div id="opts">${q.opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join("")}</div>
+    <div id="fb"></div>
+    <div style="margin-top:12px"><button class="btn alt" onclick="quitQuiz()">Salir</button></div>
+  </div>`;
+  document.getElementById("opts").addEventListener("click", e=>{ const b=e.target.closest(".opt"); if(b) answer(+b.dataset.k); });
+}
+function answer(k){
+  const q=QZ.qs[QZ.i]; const chosen=q.opts[k]; const ok=chosen===q.a;
+  document.querySelectorAll(".opt").forEach((b,j)=>{ b.disabled=true; if(q.opts[j]===q.a) b.classList.add("right"); else if(j===k) b.classList.add("wrong"); });
+  if (ok){ QZ.right++; removeError(q); } else { QZ.missed.push({q,chosen}); addError(q); }
+  const last=QZ.i===QZ.qs.length-1;
+  document.getElementById("fb").innerHTML=`<div class="feedback ${ok?"ok":"no"}"><b>${ok?"¡Correcto!":"Respuesta correcta: "+q.a}</b><br>${q.e||""}</div>
+    <button class="btn orange" style="margin-top:10px" onclick="nextQ()">${last?"Ver resultado":"Siguiente →"}</button>`;
+}
+function nextQ(){ QZ.i++; if (QZ.i<QZ.qs.length) { showQ(); window.scrollTo(0,0); } else finishQuiz(); }
+function quitQuiz(){ if (QZ && QZ.exam) setView("simulacro"); else if (QZ && QZ.listen) setView("escuchar"); else if (QZ && QZ.fromErrors) setView("errores"); else setView("practica"); }
+function finishQuiz(){
+  const pct=Math.round(QZ.right/QZ.qs.length*100);
+  if (QZ.key){ STATE.best[QZ.key]=Math.max(STATE.best[QZ.key]||0,pct); save(); }
+  const msg=pct>=90?"¡Excelente! 🌟":pct>=75?"¡Muy bien! Sigue así.":pct>=60?"Vas bien. Repasa los errores.":"Repasa los apuntes y vuelve a intentarlo.";
+  let h=`<div class="card" style="text-align:center"><div class="muted">${QZ.title}</div><div class="score">${pct}%</div>
+    <div>${QZ.right} de ${QZ.qs.length} correctas · ${msg}</div>
+    <div style="margin-top:12px">${QZ.key&&QZ.key!=="lectura"?`<button class="btn" onclick="startTopic('${QZ.key}')">Otra ronda</button>`:""}
+    <button class="btn alt" onclick="quitQuiz()">Volver</button></div></div>`;
+  if (QZ.exam){ const tot={}, bad={};
+    QZ.qs.forEach(q=>tot[q.t]=(tot[q.t]||0)+1); QZ.missed.forEach(m=>bad[m.q.t]=(bad[m.q.t]||0)+1);
+    h+=`<div class="card"><b>Resultados por tema</b><table>`+
+    TOPICS.filter(t=>tot[t.id]).map(t=>{const r=tot[t.id]-(bad[t.id]||0), pc=Math.round(r/tot[t.id]*100);
+      return `<tr><td>${t.name}</td><td>${r}/${tot[t.id]}</td><td><span class="badge ${pc>=90?"good":pc>=70?"mid":"low"}">${pc}%</span></td></tr>`;}).join("")+`</table></div>`; }
+  if (QZ.missed.length){ h+=`<div class="card"><b>Revisa tus errores</b>`+QZ.missed.map(m=>`<div class="review-item">${m.q.tag?`<span class="tag">${m.q.tag}</span> `:""}${m.q.q}<br>
+     ❌ ${esc(m.chosen)} &nbsp; ✅ <b>${m.q.a}</b><br><span class="muted">${m.q.e||""}</span></div>`).join("")+`</div>`; }
+  main.innerHTML=h; window.scrollTo(0,0);
+}
+
+/* ---------- errors ---------- */
+const qkey = q => q.t+"|"+q.q+"|"+q.a;
+function addError(q){ if (q.noSave) return; const k=qkey(q); if(!STATE.errors.some(x=>qkey(x)===k)){ const {opts,...rest}=q; STATE.errors.push(rest); if(STATE.errors.length>200) STATE.errors.shift(); save(); } }
+function removeError(q){ const k=qkey(q); const n=STATE.errors.length; STATE.errors=STATE.errors.filter(x=>qkey(x)!==k); if(STATE.errors.length!==n) save(); }
+function viewErrors(){
+  const n=STATE.errors.length;
+  let h=`<div class="card"><b>Mis errores</b><p class="muted">Cada pregunta que fallas se guarda aquí. Cuando la contestas bien, desaparece.</p>
+    ${n?`<button class="btn orange" onclick="startErrors()">Practicar ${Math.min(n,15)} errores</button>
+    <button class="btn alt" onclick="clearErrors()">Borrar lista</button>`:`<p>¡No tienes errores guardados! 🎉</p>`}</div>`;
+  if (n){ const by={}; STATE.errors.forEach(q=>by[q.t]=(by[q.t]||0)+1);
+    h+=`<div class="card"><b>Temas para repasar</b><table>`+Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([t,c])=>`<tr><td>${TOPIC[t]?TOPIC[t].name:t}</td><td>${c}</td></tr>`).join("")+`</table></div>`; }
+  const scores=TOPICS.filter(t=>STATE.best[t.id]!=null);
+  if (scores.length){ h+=`<div class="card"><b>Mis mejores resultados</b><table>`+scores.map(t=>`<tr><td>${t.name}</td><td>${STATE.best[t.id]}%</td></tr>`).join("")+`</table></div>`; }
+  main.innerHTML=h;
+}
+function startErrors(){ runQuiz({title:"Mis errores", qs:shuffle(STATE.errors).slice(0,15), fromErrors:true}); }
+function clearErrors(){ STATE.errors=[]; save(); viewErrors(); }
+
+/* ---------- simulacro ---------- */
+function viewExam(){
+  main.innerHTML=`<div class="card"><b>Simulacro del examen</b>
+  <p class="muted">Preguntas de opción múltiple mezcladas: gramática (≈60%), cultura (≈15%), lecturas de clase (≈8%), vocabulario (≈7%) y comprensión de lectura (≈10%). El examen real tiene 100 preguntas.</p>
+  <div class="chips"><button class="chip" onclick="startExam(25)">25 preguntas</button><button class="chip" onclick="startExam(50)">50 preguntas</button><button class="chip" onclick="startExam(100)">100 preguntas</button></div></div>
+  <div class="card"><b>Consejos para el día del examen</b><ul>
+  <li>Lee toda la oración antes de escoger: busca pistas como <i>ayer</i>, <i>siempre</i>, <i>mientras</i>.</li>
+  <li>Fíjate en el sujeto (yo, nosotros, ellos…) y en los acentos.</li>
+  <li>Elimina primero las respuestas imposibles.</li></ul></div>`;
+}
+function startExam(n){
+  const grammar=TOPICS.filter(t=>t.g==="Gramática").map(t=>t.id);
+  const culture=["muertos","herencia","guerra","guernica"], reads=["elotro","llorona","sastre"];
+  const nG=Math.round(n*.60), nC=Math.round(n*.15), nR=Math.round(n*.08), nV=Math.round(n*.07), nL=n-nG-nC-nR-nV;
+  const pull=(ids,k)=>{ let qs=[]; const per=Math.ceil(k/ids.length)+1; ids.forEach(id=>qs=qs.concat(makeQs(id,per))); return shuffle(qs).slice(0,k); };
+  const dedupe=qs=>{ const s=new Set(); return qs.filter(q=>{const k=qkey(q); if(s.has(k)) return false; s.add(k); return true;}); };
+  let qs=dedupe([...pull(grammar,nG), ...pull(culture,nC), ...pull(reads,nR), ...pull(["vocab"],nV)]);
+  qs=shuffle(qs);
+  // reading questions grouped at the end, like a test section
+  const lect=[]; shuffle(READINGS).forEach(r=>r.qs.forEach(q=>lect.push(q)));
+  qs=qs.concat(lect.slice(0,nL));
+  while (qs.length<n){ const id=rnd(grammar); if(GEN[id]) qs.push(GEN[id]()); }
+  runQuiz({title:`Simulacro (${n})`, qs:qs.slice(0,n), exam:true});
+}
+
+/* ---------- listening & reading ---------- */
+let VOICE=null;
+function pickVoice(){ try{ const vs=speechSynthesis.getVoices(); VOICE = vs.find(v=>/^es[-_](MX|US)/i.test(v.lang)) || vs.find(v=>/^es/i.test(v.lang)) || null; }catch(e){} }
+try{ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }catch(e){}
+function speak(text, rate){
+  try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); u.lang=VOICE?VOICE.lang:"es-MX"; if(VOICE) u.voice=VOICE; u.rate=rate||0.9; speechSynthesis.speak(u); }
+  catch(e){ alert("Tu navegador no puede leer en voz alta. Usa la sección de lectura."); }
+}
+function stopSpeech(){ try{ speechSynthesis.cancel(); }catch(e){} }
+function viewListen(){
+  const can = "speechSynthesis" in window;
+  let h=`<div class="group-title">🎧 Comprensión auditiva</div>
+  <p class="muted">Escucha el audio (puedes repetirlo) y contesta las preguntas. Intenta no leer el texto hasta el final. En iPhone, si no oyes nada, quita el modo silencio.${can?"":" <b>Tu navegador no tiene voz; abre el texto para leerlo.</b>"}</p>`;
+  LISTEN.forEach((l,i)=>{ h+=`<div class="card"><b>Audio ${i+1}: ${l.title}</b><div style="margin-top:8px">
+    <button class="btn" onclick="speak(LISTEN[${i}].text,0.9)">▶︎ Escuchar</button>
+    <button class="btn alt" onclick="speak(LISTEN[${i}].text,0.7)">🐢 Más lento</button>
+    <button class="btn alt" onclick="stopSpeech()">■</button></div>
+    <details style="margin-top:6px"><summary class="muted">Mostrar el texto</summary><div class="passage">${l.text}</div></details>
+    <button class="btn orange" onclick="startListen(${i})">Contestar preguntas</button></div>`; });
+  h+=`<div class="group-title">📖 Comprensión de lectura</div>`;
+  READINGS.forEach((r,i)=>{ h+=`<div class="card"><b>Lectura ${i+1}: ${r.title}</b>
+    <button class="btn orange" style="display:block;margin-top:8px" onclick="startReading(${i})">Leer y contestar</button></div>`; });
+  main.innerHTML=h;
+}
+function startListen(i){
+  const l=LISTEN[i];
+  const qs=l.qs.map(q=>({...q,t:"lectura",tag:"Comprensión auditiva",noSave:true,e:"Escucha otra vez si no estás seguro/a."}));
+  runQuiz({title:"Audio: "+l.title, qs, listen:true, replay:i});
+}
+function startReading(i){ const r=READINGS[i]; runQuiz({title:"Lectura: "+r.title, qs:r.qs.slice(), listen:true}); }
+
+/* ---------- start ---------- */
+viewNotes();
+</script>
+</body>
+</html>
