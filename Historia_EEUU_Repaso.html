@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repaso de Historia de EE. UU.</title>
+<meta name="claude:search" content="App de práctica en español para repasar una guía de estudio de Historia de los Estados Unidos, desde la colonización hasta la era de Jackson. Se responde tocando la pantalla del teléfono: opción múltiple, encontrar el error en un enunciado, enmiendas, Hamilton y Jefferson, partidos políticos, casos de la Corte Suprema y economía. Cada respuesta muestra una explicación. Quiz, cuestionario, tarjetas de repaso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+/* Plan: una sola columna para teléfono; barra fija con Inicio; tarjetas grandes para tocar; azul cobalto sobre gris azulado frío. */
+:root{--bg:#eef1f7;--surface:#fff;--ink:#151c33;--muted:#556080;--line:#d3d9e8;--accent:#2a46c9;--on-accent:#fff;--accent-soft:#e3e8fb;--ok:#0f6b45;--ok-soft:#dcf2e6;--bad:#ad241c;--bad-soft:#fbe3e0;--t0:#dfe6ff;--t1:#ffe7c2;--t2:#d9f1e4;--t3:#f1dff6;--display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1322;--surface:#192037;--ink:#eef1fa;--muted:#a5aecb;--line:#2f3859;--accent:#93a5ff;--on-accent:#0e1322;--accent-soft:#242e57;--ok:#74d9a8;--ok-soft:#153a2b;--bad:#ff9d92;--bad-soft:#45211e;--t0:#2a3568;--t1:#4b3a1b;--t2:#1b4031;--t3:#402a49}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1322;--surface:#192037;--ink:#eef1fa;--muted:#a5aecb;--line:#2f3859;--accent:#93a5ff;--on-accent:#0e1322;--accent-soft:#242e57;--ok:#74d9a8;--ok-soft:#153a2b;--bad:#ff9d92;--bad-soft:#45211e;--t0:#2a3568;--t1:#4b3a1b;--t2:#1b4031;--t3:#402a49}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--body)}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--line)}
+.home{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border:0;border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:700}
+.home svg{width:20px;height:20px;flex:none}
+.crumb{min-width:0;flex:1;text-align:right;color:var(--muted);font-size:14px;line-height:1.25;overflow-wrap:anywhere}
+main{max-width:560px;margin:0 auto;padding:20px 16px 56px;display:flex;flex-direction:column;gap:16px}
+</style>
+<header class="bar">
+  <button type="button" class="home" id="home" aria-label="Ir a Inicio">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg>
+    Inicio
+  </button>
+  <span class="crumb" id="crumb"></span>
+</header>
+
+<style>
+.hero{display:flex;flex-direction:column;gap:6px;padding:4px 0}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.hero h1{font-size:30px;font-weight:800}
+.lead{color:var(--muted)}
+.list{display:flex;flex-direction:column;gap:10px}
+.card{display:flex;flex-direction:column;gap:10px;width:100%;text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.card:active{background:var(--accent-soft)}
+.card-top{display:flex;gap:12px;align-items:flex-start}
+.badge{flex:none;min-width:44px;height:44px;padding:0 6px;display:grid;place-items:center;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-family:var(--display);font-weight:800;font-size:19px}
+.card-t{font-weight:700;line-height:1.3}
+.card-s{color:var(--muted);font-size:14.5px;margin-top:2px}
+.meter{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.track{flex:1;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.fill{display:block;height:100%;background:var(--ok);border-radius:99px}
+.linkbtn{align-self:flex-start;min-height:44px;padding:0 4px;border:0;background:none;color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.confirm{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+</style>
+<main id="app">
+  <div class="hero">
+    <p class="eyebrow">Repaso para el examen</p>
+    <h1>Historia de los Estados Unidos</h1>
+    <p class="lead">Elige una parte para practicar. Todo se responde tocando la pantalla.</p>
+  </div>
+  <div class="list">
+    <div class="card"><span class="card-t">Parte I: Preguntas de opción múltiple</span></div>
+    <div class="card"><span class="card-t">Parte II: 25 ideas erróneas comunes sobre la historia</span></div>
+    <div class="card"><span class="card-t">Parte 5: La Declaración de Derechos</span></div>
+    <div class="card"><span class="card-t">Parte 6: Interpretación estricta frente a interpretación laxa de la Constitución</span></div>
+    <div class="card"><span class="card-t">Parte 7: Desarrollo de los partidos políticos</span></div>
+    <div class="card"><span class="card-t">Parte 8: Casos emblemáticos de la Corte Suprema</span></div>
+    <div class="card"><span class="card-t">Parte 9: Autoridad federal frente a derechos de los estados</span></div>
+    <div class="card"><span class="card-t">Parte 10: Libre empresa y políticas económicas</span></div>
+  </div>
+</main>
+
+<style>
+.part-h h1{font-size:25px;font-weight:800}
+.part-h{display:flex;flex-direction:column;gap:8px}
+.run-top{display:flex;align-items:center;gap:12px}
+.back{min-height:44px;padding:0 14px 0 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:700;font-size:15px;white-space:nowrap}
+.count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.q{display:flex;flex-direction:column;gap:14px;padding:18px 16px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.q-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13.5px;font-weight:700;color:var(--muted)}
+.chip{padding:3px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.ctx{padding:12px 14px;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;font-weight:700}
+.ctx .who{display:block;font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:8px}
+.ctx .who:first-child{margin-top:0}
+.ctx .say{font-weight:400}
+.q-text{font-size:19px;font-weight:700;line-height:1.35}
+.how{font-size:14.5px;color:var(--muted)}
+.step{display:flex;flex-direction:column;gap:8px}
+.step-l{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opts.grid{display:grid;grid-template-columns:repeat(5,1fr)}
+.opts.duo{display:grid;grid-template-columns:1fr 1fr}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;min-height:52px;padding:13px 14px;text-align:left;border:1.5px solid var(--line);border-radius:12px;background:var(--bg)}
+.opts.grid .opt,.opts.duo .opt{justify-content:center;align-items:center;text-align:center;font-weight:700;padding:12px 6px}
+.opts.grid .opt{font-family:var(--display);font-size:19px}
+.ltr{flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--surface);border:1.5px solid var(--line);font-weight:700;font-size:14px}
+.txt{white-space:pre-line;min-width:0;overflow-wrap:anywhere}
+.opt:disabled{cursor:default;color:var(--ink);opacity:.62}
+.opt.is-ok{opacity:1;border-color:var(--ok);background:var(--ok-soft)}
+.opt.is-ok .ltr{border-color:var(--ok);color:var(--ok)}
+.opt.is-bad{opacity:1;border-color:var(--bad);background:var(--bad-soft)}
+.opt.is-bad .ltr{border-color:var(--bad);color:var(--bad)}
+.mark{margin-left:auto;flex:none;font-weight:700;font-size:13px}
+.is-ok .mark{color:var(--ok)}.is-bad .mark{color:var(--bad)}
+.opts.grid .mark,.opts.duo .mark{display:none}
+.sent{font-size:19px;line-height:2.15}
+.seg{padding:5px 3px;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone;cursor:pointer}
+.seg.t0{background:var(--t0)}.seg.t1{background:var(--t1)}.seg.t2{background:var(--t2)}.seg.t3{background:var(--t3)}
+.locked .seg{cursor:default;background:none}
+.locked .seg-err{background:var(--bad-soft);color:var(--bad);text-decoration:line-through;text-decoration-thickness:2px}
+.locked .seg-miss{outline:2px dashed var(--muted)}
+.fb{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-radius:14px;border:1.5px solid var(--ok);background:var(--ok-soft)}
+.fb.bad{border-color:var(--bad);background:var(--bad-soft)}
+.fb-t{font-family:var(--display);font-weight:800;font-size:20px;color:var(--ok)}
+.fb.bad .fb-t{color:var(--bad)}
+.fb-l{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.fb-fix{font-weight:700}
+.btn{min-height:50px;padding:0 20px;border:0;border-radius:12px;background:var(--accent);color:var(--on-accent);font-weight:700;width:100%}
+.btn.alt{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+.done{display:flex;flex-direction:column;gap:14px;padding:22px 16px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.score{font-family:var(--display);font-weight:800;font-size:44px;line-height:1;font-variant-numeric:tabular-nums}
+.score small{font-size:20px;color:var(--muted);font-weight:600}
+.tbl{display:flex;flex-direction:column;gap:10px}
+.row{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);display:flex;flex-direction:column;gap:8px}
+.row h2{font-size:18px;font-weight:800}
+.row dt{font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+.row dd{margin:0 0 6px}
+.row dl{margin:0}
+</style>
+
+<script>
+/* ===================== CONTENIDO ===================== */
+var SETS = {
+  enm: { grid: true, o: ["1.ª","2.ª","3.ª","4.ª","5.ª","6.ª","7.ª","8.ª","9.ª","10.ª"],
+         full: ["Primera Enmienda","Segunda Enmienda","Tercera Enmienda","Cuarta Enmienda","Quinta Enmienda","Sexta Enmienda","Séptima Enmienda","Octava Enmienda","Novena Enmienda","Décima Enmienda"] },
+  hj: { o: ["Hamilton","Jefferson"] },
+  fd: { o: ["Federalistas","Demócratas-republicanos"] },
+  casos: { o: ["Marbury contra Madison (1803)","McCulloch contra Maryland (1819)","Gibbons contra Ogden (1824)","Worcester contra Georgia (1832)"] },
+  econ3: { o: ["Mercantilismo","Libre empresa","Arancel"] },
+  ml: { o: ["Mercantilismo","Libre empresa"] }
+};
+
+var R = {
+  prensa: "Libertad de prensa",
+  exp: "Libertad de expresión",
+  reun: "Libertad de reunión",
+  rel: "Libertad de religión",
+  pet: "Derecho de petición",
+  armas: "Derecho a poseer y portar armas",
+  sold: "Protección contra el alojamiento forzoso de soldados",
+  reg: "Protección contra registros e incautaciones irrazonables",
+  auto: "Derecho a no declarar contra sí mismo",
+  doble: "Protección contra la doble incriminación",
+  abog: "Derecho a un abogado",
+  rapido: "Derecho a un juicio rápido y público",
+  fianza: "Protección contra fianzas excesivas",
+  cruel: "Protección contra castigos crueles e inusuales",
+  civil: "Derecho a un juicio con jurado en casos civiles",
+  noenum: "El pueblo tiene otros derechos además de los enumerados en la Constitución",
+  estados: "Los poderes no delegados al gobierno federal se reservan a los estados o al pueblo"
+};
+function ap(n, q, enm, right, d, e) {
+  return { t: "two", n: n, q: q, e: e, steps: [
+    { l: "Enmienda", set: "enm", a: enm - 1 },
+    { l: "Derecho o protección", o: [R[right], R[d[0]], R[d[1]], R[d[2]]], a: 0 }
+  ] };
+}
+
+/* Parte 9: conflictos y resultados, en el mismo orden que los eventos */
+var C9 = [
+  "Agricultores endeudados de Massachusetts se rebelaron y, bajo los Artículos de la Confederación, el gobierno nacional no tenía dinero ni ejército para responder.",
+  "Los delegados discutieron cuánto poder debía tener el gobierno nacional frente a los estados, y cómo representar a los estados grandes y a los pequeños.",
+  "¿Puede el Congreso crear algo que la Constitución no menciona? Hamilton decía que sí (interpretación laxa) y Jefferson que no (interpretación estricta).",
+  "Agricultores del oeste de Pensilvania se negaron a pagar un impuesto federal. ¿Podía el nuevo gobierno hacer cumplir sus leyes?",
+  "¿Puede un estado cobrarle impuestos a una institución creada por el gobierno federal?",
+  "¿Quién regula el comercio entre los estados: un estado, que había dado un monopolio de barcos de vapor, o el Congreso?",
+  "¿Puede un estado declarar inválida una ley federal, como un arancel, dentro de sus fronteras?",
+  "¿Puede un estado imponer sus leyes dentro del territorio de una nación nativa americana?"
+];
+var R9 = [
+  "Mostró la debilidad de los Artículos de la Confederación y llevó a convocar la Convención Constitucional.",
+  "Se escribió la Constitución: un gobierno federal más fuerte, con el poder dividido entre la nación y los estados, y el Gran Compromiso para la representación.",
+  "Washington firmó la ley y se creó el banco. Se fortaleció la idea de los poderes implícitos y el desacuerdo ayudó a formar los partidos políticos.",
+  "Washington envió una milicia de miles de soldados y la rebelión terminó. Quedó demostrado que el gobierno federal podía hacer cumplir sus leyes.",
+  "La Corte Suprema decidió que el banco era constitucional y que el estado no podía gravarlo. La ley federal está por encima de la estatal.",
+  "La Corte Suprema decidió que el comercio interestatal lo regula el Congreso, no un estado. El monopolio estatal quedó anulado.",
+  "Jackson amenazó con usar la fuerza, el Congreso aprobó un arancel de compromiso más bajo y el estado retiró su anulación. La autoridad federal se mantuvo.",
+  "La Corte Suprema dijo que no, pero el presidente Jackson no hizo cumplir la decisión y el estado la ignoró, y la expulsión de los cherokees continuó."
+];
+function ev(name, i, e) {
+  return { t: "two", q: name, e: e, steps: [
+    { l: "Conflicto por el poder gubernamental", pool: "C9", a: i },
+    { l: "Resultado", pool: "R9", a: i }
+  ] };
+}
+var POOLS = { C9: C9, R9: R9 };
+
+var PARTS = [
+/* ------------------------------------------------------------------ */
+{ id: "p1", badge: "I", title: "Parte I: Preguntas de opción múltiple",
+  intro: "Selecciona la mejor respuesta para cada pregunta.",
+  secs: [
+  { id: "p1a", title: "Exploración y colonización", sub: "Preguntas 1–4", how: "Toca la mejor respuesta.", items: [
+    { t: "mc", n: "1", ctx: "Una nación europea establece colonias para obtener materias primas, crear nuevos mercados y competir con otras naciones europeas.",
+      q: "¿Qué motivación para la exploración y la colonización se demuestra mejor?",
+      o: ["Establecimiento de un gobierno representativo", "Aumento de la riqueza y el poder nacionales", "Promover la tolerancia religiosa", "Ampliación de las libertades individuales"], a: 1,
+      e: "Materias primas, mercados nuevos y competencia con otras naciones son metas de riqueza y poder. Esa es la idea del mercantilismo: las colonias enriquecen a la nación." },
+    { t: "mc", n: "2", q: "¿Qué características geográficas contribuyeron más directamente al desarrollo de la agricultura de plantación en las colonias del sur?",
+      o: ["Suelo rocoso y puertos naturales", "Terreno montañoso y temperaturas frías", "Bosques densos y temporadas de crecimiento cortas", "Suelo fértil y una larga temporada de cultivo"], a: 3,
+      e: "El sur tenía suelo fértil y un clima cálido con una temporada de cultivo larga, ideal para el tabaco, el arroz y el índigo. El suelo rocoso y los puertos naturales describen a Nueva Inglaterra." },
+    { t: "mc", n: "3", q: "¿Qué afirmación describe con precisión la esclavitud en la América colonial?",
+      o: ["La esclavitud existió en las tres regiones coloniales, pero los tipos de trabajo variaron.", "La esclavitud existía exclusivamente en las colonias del sur.", "Las personas esclavizadas eran liberadas después de completar un contrato de trabajo.", "El trabajo esclavo se utilizaba exclusivamente en la producción de tabaco."], a: 0,
+      e: "Hubo esclavitud en Nueva Inglaterra, en las colonias del centro y en el sur. La opción C describe a los sirvientes por contrato, no a las personas esclavizadas." },
+    { t: "mc", n: "4", q: "¿Cuál fue una de las principales razones para el desarrollo del gobierno representativo en las colonias británicas?",
+      o: ["Los colonos querían establecer una monarquía absoluta.", "El Parlamento exigió que todas las colonias se independizaran.", "Los colonos necesitaban abordar los problemas locales y tomar decisiones para sus comunidades.", "El mercantilismo exigía que los colonos eligieran a los funcionarios del gobierno."], a: 2,
+      e: "Inglaterra estaba muy lejos, así que los colonos crearon sus propias asambleas, como la Cámara de Burgueses de Virginia, para resolver los asuntos locales." }
+  ] },
+  { id: "p1b", title: "Revolución Americana", sub: "Preguntas 5–7", how: "Toca la mejor respuesta.", items: [
+    { t: "mc", n: "5", q: "¿Qué secuencia demuestra correctamente una relación de causa y efecto que condujo a la Revolución Americana?",
+      o: ["Protestas coloniales → Guerra franco-india → Deuda británica", "Guerra franco-india → Deuda británica → Aumento de los impuestos coloniales", "Declaración de Independencia → Impuestos británicos → Fiesta del Té de Boston", "Impuestos británicos → Tratado de París → protestas coloniales"], a: 1,
+      e: "La guerra dejó a Gran Bretaña con una gran deuda. Para pagarla, el Parlamento subió los impuestos a las colonias, y eso provocó las protestas." },
+    { t: "mc", n: "6", ctx: "La Declaración de Independencia establece que los gobiernos derivan su poder del consentimiento de los gobernados.",
+      q: "¿Qué idea se refleja en esta afirmación?",
+      o: ["Revisión judicial", "Mercantilismo", "Separación de poderes", "Soberanía popular"], a: 3,
+      e: "Soberanía popular significa que el poder del gobierno viene del pueblo. El gobierno es legítimo solo si el pueblo da su consentimiento." },
+    { t: "mc", n: "7", q: "¿Por qué se considera que la Batalla de Saratoga fue un punto de inflexión en la Revolución Americana?",
+      o: ["Contribuyó a convencer a Francia de que apoyara formalmente la causa estadounidense.", "Puso fin inmediatamente a la Guerra de Independencia.", "Dio como resultado la adopción de la Declaración de Independencia.", "Estableció la frontera occidental de los Estados Unidos."], a: 0,
+      e: "La victoria en Saratoga (1777) mostró que los estadounidenses podían ganar. Francia se alió con ellos y aportó dinero, soldados y barcos. La guerra terminó años después, tras Yorktown." }
+  ] },
+  { id: "p1c", title: "Constitución y Carta de Derechos", sub: "Preguntas 8–14", how: "Toca la mejor respuesta.", items: [
+    { t: "mc", n: "8", q: "¿Qué afirmación evalúa con precisión los Artículos de la Confederación?",
+      o: ["No lograron nada para la nueva nación.", "Establecieron un poder ejecutivo fuerte pero un Congreso débil.", "Proporcionaron un gobierno nacional y un proceso para la expansión territorial, pero carecían de poderes efectivos para la recaudación de impuestos y la aplicación de la ley.", "Le otorgaron al Congreso autoridad ilimitada sobre los gobiernos estatales."], a: 2,
+      e: "Los Artículos tuvieron logros, como la Ordenanza del Noroeste, pero el Congreso no podía cobrar impuestos ni hacer cumplir las leyes. No existía un poder ejecutivo." },
+    { t: "mc", n: "9", q: "¿Cómo afectó el Compromiso de las Tres Quintas Partes al poder político de los estados del Sur?",
+      o: ["Otorgó a las personas esclavizadas el derecho al voto.", "Aumentó la representación del Sur al contabilizar una parte de la población esclavizada.", "Eliminó la esclavitud en los estados con grandes poblaciones.", "Requería igual representación en ambas cámaras del Congreso."], a: 1,
+      e: "Se contaron tres de cada cinco personas esclavizadas para calcular la población de cada estado. Así el Sur obtuvo más representantes en la Cámara, aunque esas personas no recibieron ningún derecho." },
+    { t: "mc", n: "10", q: "¿Qué situación demuestra controles y equilibrios en lugar de separación de poderes?",
+      o: ["El Congreso es responsable de elaborar las leyes.", "El poder ejecutivo es responsable de hacer cumplir las leyes.", "El poder judicial interpreta las leyes.", "El Senado rechaza una nominación presidencial."], a: 3,
+      e: "A, B y C describen la tarea de cada rama: eso es separación de poderes. En D una rama limita a otra: eso es controles y equilibrios." },
+    { t: "mc", n: "11", q: "¿Qué situación demuestra mejor el republicanismo?",
+      o: ["Los ciudadanos eligen representantes para que tomen decisiones en su nombre.", "Los gobiernos estatales establecen sistemas de educación pública.", "La Corte Suprema declara una ley inconstitucional.", "Los funcionarios gubernamentales deben obedecer la ley."], a: 0,
+      e: "Republicanismo: el pueblo gobierna por medio de representantes elegidos. La opción C es revisión judicial y la D es gobierno limitado." },
+    { t: "mc", n: "12", say: [["Orador 1", "Un gobierno nacional más fuerte es necesario para mantener la estabilidad."], ["Orador 2", "La Constitución propuesta necesita protecciones adicionales para las libertades individuales."]],
+      q: "¿Qué conclusión se desprende de estas afirmaciones?",
+      o: ["Ambos oradores se oponen a la ratificación de la Constitución.", "Ambos oradores apoyan los Artículos de la Confederación.", "El orador 1 representa las creencias federalistas, mientras que el orador 2 representa las creencias antifederalistas.", "El orador 1 representa las creencias antifederalistas, mientras que el orador 2 representa las creencias federalistas."], a: 2,
+      e: "Los federalistas querían un gobierno nacional más fuerte. Los antifederalistas temían ese poder y exigían una Carta de Derechos que protegiera las libertades individuales." },
+    { t: "mc", n: "13", ctx: "La Declaración de Independencia criticó al gobierno británico por privar a los colonos de los beneficios del juicio por jurado.",
+      q: "¿Qué protección constitucional aborda de forma más directa esta queja en los casos penales?",
+      o: ["Libertad de reunión", "El derecho a un jurado imparcial según la Sexta Enmienda", "Protección contra registros irrazonables", "La reserva de poderes a los estados"], a: 1,
+      e: "La Sexta Enmienda garantiza, en los casos penales, un juicio rápido y público ante un jurado imparcial." },
+    { t: "mc", n: "14", ctx: "Un funcionario del gobierno intenta castigar a los ciudadanos únicamente porque protestan pacíficamente contra una política gubernamental.",
+      q: "¿Qué protección constitucional se vería vulnerada de forma más directa?",
+      o: ["Protección contra la doble incriminación", "Protección contra fianzas excesivas", "El derecho a portar armas", "Libertad de reunión"], a: 3,
+      e: "La Primera Enmienda protege el derecho a reunirse y a protestar pacíficamente." }
+  ] },
+  { id: "p1d", title: "República temprana", sub: "Preguntas 15–17", how: "Toca la mejor respuesta.", items: [
+    { t: "mc", n: "15", q: "¿Qué comparación describe con precisión a los partidos políticos de la Primera República?",
+      o: ["Federalistas: gobierno nacional fuerte.\nDemócratas-republicanos: mayor autoridad estatal.", "Federalistas: interpretación constitucional estricta.\nDemócratas-republicanos: interpretación constitucional laxa.", "Federalistas: se opusieron al banco nacional.\nDemócratas-republicanos: apoyaron el banco nacional.", "Federalistas: favorecían una economía agrícola.\nDemócratas-republicanos: favorecían la manufactura y el comercio."], a: 0,
+      e: "Solo la A es correcta. En B, C y D las ideas están al revés: los federalistas preferían la interpretación laxa, el banco nacional y la manufactura." },
+    { t: "mc", n: "16", q: "¿Qué objetivo de política exterior compartían la Proclamación de Neutralidad de Washington y su Discurso de Despedida?",
+      o: ["Fomentar alianzas permanentes con naciones europeas.", "La creciente influencia europea en América del Norte", "Proteger a Estados Unidos de la participación en conflictos extranjeros.", "Poner fin a todo comercio con naciones extranjeras"], a: 2,
+      e: "Washington quería que la joven nación se mantuviera neutral y evitara las alianzas permanentes. El comercio con otros países sí podía continuar." },
+    { t: "mc", n: "17", q: "¿Cómo afectaron al gobierno federal las decisiones de la Corte Suprema en McCulloch contra Maryland y Gibbons contra Ogden?",
+      o: ["Permitieron que los estados ignoraran las leyes federales.", "Reforzaron la autoridad federal en disputas que involucraban poderes estatales y nacionales.", "Eliminaron el uso de poderes implícitos.", "Transfirieron el control del comercio interestatal a los gobiernos estatales."], a: 1,
+      e: "McCulloch confirmó los poderes implícitos y que un estado no puede gravar al banco nacional. Gibbons confirmó que el Congreso regula el comercio interestatal. En los dos casos ganó la autoridad federal." }
+  ] },
+  { id: "p1e", title: "La era de Jackson", sub: "Preguntas 18–20", how: "Toca la mejor respuesta.", items: [
+    { t: "mc", n: "18", q: "¿Qué afirmación describe con precisión la expansión de la democracia durante la Era de Jackson?",
+      o: ["Todos los estadounidenses obtuvieron el derecho al voto.", "El derecho al voto quedó limitado a los terratenientes ricos.", "Las mujeres obtuvieron igualdad de representación política.", "La participación política aumentó entre los hombres blancos a medida que disminuían los requisitos de propiedad."], a: 3,
+      e: "Muchos estados eliminaron el requisito de tener propiedades para votar, así que votaron más hombres blancos. Las mujeres, los nativos americanos y casi todos los afroamericanos siguieron sin poder votar." },
+    { t: "mc", n: "19", q: "¿Qué cuestión constitucional fue fundamental en la Crisis de la Anulación?",
+      o: ["Si un estado puede declarar inválida una ley federal dentro de sus fronteras.", "Si el presidente podría nombrar jueces de la Corte Suprema", "Si el Congreso podría establecer partidos políticos", "Si los ciudadanos podían criticar a los funcionarios electos"], a: 0,
+      e: "Carolina del Sur declaró nulos los aranceles federales dentro del estado. La pregunta era si un estado tiene ese poder. Jackson respondió que no." },
+    { t: "mc", n: "20", q: "¿Qué afirmación describe mejor la relación entre la Ley de Remoción de Indios y el Sendero de las Lágrimas?",
+      o: ["La Ley de Remoción de Indios protegía la propiedad de los nativos americanos sobre sus tierras ancestrales.", "El Sendero de las Lágrimas tuvo lugar antes de que el Congreso considerara la expulsión de los indígenas.", "La Ley de Remoción de Indios estableció una política que condujo al traslado forzoso de las comunidades nativas americanas.", "La Ley de Remoción de Indios otorgó a las comunidades nativas americanas igualdad de representación política."], a: 2,
+      e: "La ley (1830) fue la causa: autorizó al presidente a negociar tratados para trasladar a las naciones nativas al oeste del Misisipi. El Sendero de las Lágrimas (1838–1839) fue el efecto: el traslado forzoso de los cherokees." }
+  ] }
+  ] },
+
+/* ------------------------------------------------------------------ */
+{ id: "p2", badge: "II", title: "Parte II: 25 ideas erróneas comunes sobre la historia",
+  intro: "Cada enunciado contiene una idea errónea histórica. Toca la parte del enunciado que contiene la información incorrecta y luego lee el enunciado corregido.",
+  secs: [
+  { id: "p2a", title: "Exploración y colonización", sub: "Enunciados 1–6", how: "Toca la parte del enunciado que contiene el error.", items: [
+    { t: "err", n: "1", s: ["Las naciones europeas exploraron y colonizaron América del Norte", "por las mismas razones", "y establecieron colonias con propósitos idénticos."], ok: [1, 2],
+      e: "Cada nación tenía sus propios motivos. España buscaba oro y difundir el catolicismo; Francia, el comercio de pieles; Inglaterra, tierras, materias primas y, para algunos grupos, libertad religiosa.",
+      fix: "Las naciones europeas exploraron y colonizaron América del Norte por razones diferentes, como la riqueza, la religión y el poder nacional, y establecieron colonias con propósitos distintos." },
+    { t: "err", n: "2", s: ["El mercantilismo era", "un sistema de gobierno", "que permitía a los colonos elegir a sus propios representantes."], ok: [1, 2],
+      e: "El mercantilismo es un sistema económico, no de gobierno. Elegir representantes es gobierno representativo.",
+      fix: "El mercantilismo era un sistema económico en el que las colonias proporcionaban materias primas y mercados para enriquecer a la madre patria." },
+    { t: "err", n: "3", s: ["Las economías de las regiones coloniales", "se desarrollaron independientemente", "de su geografía, clima y recursos naturales."], ok: [1],
+      e: "La geografía decidió la economía. Nueva Inglaterra, con suelo rocoso y puertos, vivía de la pesca, los barcos y el comercio. Las colonias del centro cultivaban granos. El sur, con suelo fértil y clima cálido, tenía plantaciones.",
+      fix: "Las economías de las regiones coloniales se desarrollaron según su geografía, clima y recursos naturales." },
+    { t: "err", n: "4", s: ["La esclavitud", "solo existía en las colonias del sur", "porque las demás regiones coloniales no dependían del trabajo esclavizado."], ok: [1, 2],
+      e: "La esclavitud existió en las tres regiones coloniales. Lo que cambiaba era el tipo de trabajo: plantaciones en el sur; granjas pequeñas, casas, puertos y talleres en el centro y en Nueva Inglaterra.",
+      fix: "La esclavitud existía en las tres regiones coloniales, aunque los tipos de trabajo variaban y el sur dependía más de ella." },
+    { t: "err", n: "5", s: ["Los sirvientes por contrato y las personas esclavizadas", "tenían el mismo estatus legal", "y ambos estaban obligados a trabajar de por vida."], ok: [1, 2],
+      e: "Los sirvientes por contrato trabajaban un número fijo de años, normalmente de cuatro a siete, y después quedaban libres. Las personas esclavizadas eran tratadas como propiedad, de por vida, y sus hijos también nacían esclavizados.",
+      fix: "Los sirvientes por contrato trabajaban por un tiempo limitado y luego eran libres, mientras que las personas esclavizadas eran consideradas propiedad y estaban obligadas a trabajar de por vida." },
+    { t: "err", n: "6", s: ["El Pacto del Mayflower,", "la Cámara de Burgueses de Virginia", "y las Órdenes Fundamentales de Connecticut", "establecieron la independencia colonial de Gran Bretaña."], ok: [3],
+      e: "Estos tres documentos e instituciones son ejemplos tempranos de autogobierno. Las colonias siguieron siendo británicas hasta 1776.",
+      fix: "El Pacto del Mayflower, la Cámara de Burgueses de Virginia y las Órdenes Fundamentales de Connecticut establecieron tradiciones de autogobierno y gobierno representativo en las colonias." }
+  ] },
+  { id: "p2b", title: "Revolución Americana", sub: "Enunciados 7–10", how: "Toca la parte del enunciado que contiene el error.", items: [
+    { t: "err", n: "7", s: ["Los impuestos británicos tras la Guerra de Francia e India", "no guardaban relación", "con la deuda de guerra ni con los gastos de defensa colonial de Gran Bretaña."], ok: [1],
+      e: "La relación es directa: la guerra dejó una gran deuda y Gran Bretaña mantenía soldados en las colonias. El Parlamento creó impuestos, como la Ley del Timbre, para pagar esos gastos.",
+      fix: "Los impuestos británicos tras la Guerra de Francia e India se crearon para pagar la deuda de guerra y los gastos de defensa colonial de Gran Bretaña." },
+    { t: "err", n: "8", s: ["Los colonos", "se oponían a los impuestos", "porque creían que los gobiernos nunca deberían tener la autoridad para recaudarlos."], ok: [2],
+      e: "Los colonos aceptaban los impuestos de sus propias asambleas. Lo que rechazaban eran los impuestos del Parlamento, donde no tenían representantes: “no hay impuestos sin representación”.",
+      fix: "Los colonos se oponían a los impuestos británicos porque no tenían representación en el Parlamento." },
+    { t: "err", n: "9", s: ["La Declaración de Independencia", "estableció la estructura del gobierno de los Estados Unidos", "y delineó las responsabilidades de sus tres poderes."], ok: [1, 2],
+      e: "Eso lo hizo la Constitución (1787). La Declaración de Independencia (1776) anunció la separación de Gran Bretaña, explicó los derechos naturales y enumeró las quejas contra el rey.",
+      fix: "La Declaración de Independencia anunció la separación de Gran Bretaña y explicó sus razones; la Constitución estableció la estructura del gobierno y sus tres poderes." },
+    { t: "err", n: "10", s: ["Las batallas de Saratoga y Yorktown fueron significativas", "por la misma razón,", "ya que ambas pusieron fin de inmediato a la Revolución Americana."], ok: [1, 2],
+      e: "Saratoga (1777) fue el punto de inflexión porque convenció a Francia de aliarse con los estadounidenses. Yorktown (1781) fue la última gran batalla: allí se rindió el general Cornwallis. La guerra terminó oficialmente con el Tratado de París (1783).",
+      fix: "Saratoga fue significativa porque consiguió la alianza con Francia, y Yorktown porque fue la última gran batalla y llevó a la rendición británica." }
+  ] },
+  { id: "p2c", title: "Constitución y Carta de Derechos", sub: "Enunciados 11–19", how: "Toca la parte del enunciado que contiene el error.", items: [
+    { t: "err", n: "11", s: ["Los Artículos de la Confederación", "fueron un completo fracaso", "y no aportaron ningún beneficio a los Estados Unidos."], ok: [1, 2],
+      e: "Los Artículos tuvieron logros: bajo ellos, el Congreso negoció el Tratado de París y aprobó la Ordenanza del Noroeste. Su debilidad: el Congreso no podía cobrar impuestos, regular el comercio ni hacer cumplir las leyes.",
+      fix: "Los Artículos de la Confederación tenían debilidades graves, pero aportaron un gobierno nacional y un proceso para la expansión territorial." },
+    { t: "err", n: "12", s: ["El Plan de Virginia", "favorecía a los estados pequeños,", "mientras que el Plan de Nueva Jersey", "favorecía a los estados grandes."], ok: [1, 3],
+      e: "Está al revés. El Plan de Virginia basaba la representación en la población, lo que convenía a los estados grandes. El Plan de Nueva Jersey daba a cada estado el mismo número de votos. El Gran Compromiso combinó los dos.",
+      fix: "El Plan de Virginia favorecía a los estados grandes, mientras que el Plan de Nueva Jersey favorecía a los estados pequeños." },
+    { t: "err", n: "13", s: ["El Compromiso de las Tres Quintas Partes", "otorgó a las personas esclavizadas", "tres quintas partes de los derechos políticos de los ciudadanos libres."], ok: [1, 2],
+      e: "El compromiso no dio ningún derecho a las personas esclavizadas. Solo decidió cómo contarlas: tres de cada cinco contaban para la población del estado, lo que aumentó la representación del Sur en el Congreso.",
+      fix: "El Compromiso de las Tres Quintas Partes contó a tres de cada cinco personas esclavizadas para determinar la representación y los impuestos de cada estado, sin otorgarles ningún derecho." },
+    { t: "err", n: "14", s: ["El republicanismo es un principio constitucional", "que se refiere al apoyo", "al partido político republicano."], ok: [1, 2],
+      e: "El republicanismo no tiene que ver con un partido. Es la idea de que el pueblo gobierna por medio de representantes elegidos.",
+      fix: "El republicanismo es un principio constitucional según el cual los ciudadanos eligen representantes para que tomen decisiones en su nombre." },
+    { t: "err", n: "15", s: ["Tanto el federalismo", "como la separación de poderes", "describen la división de la autoridad gubernamental entre las tres ramas del gobierno."], ok: [0],
+      e: "Solo la separación de poderes divide la autoridad entre las tres ramas (legislativa, ejecutiva y judicial). El federalismo divide el poder entre el gobierno nacional y los gobiernos estatales.",
+      fix: "La separación de poderes divide la autoridad entre las tres ramas del gobierno, mientras que el federalismo la divide entre el gobierno nacional y los estados." },
+    { t: "err", n: "16", s: ["La separación de poderes y el sistema de controles y equilibrios", "son idénticos,", "ya que ambos simplemente asignan responsabilidades diferentes a cada rama del gobierno."], ok: [1, 2],
+      e: "La separación de poderes reparte las tareas: hacer, ejecutar e interpretar las leyes. Los controles y equilibrios van más allá: permiten que cada rama limite a las otras, como el veto presidencial o la revisión judicial.",
+      fix: "La separación de poderes asigna responsabilidades diferentes a cada rama, mientras que los controles y equilibrios permiten que cada rama limite el poder de las otras." },
+    { t: "err", n: "17", s: ["Los federalistas", "querían mantener un gobierno nacional débil,", "mientras que los antifederalistas", "querían aumentar la autoridad nacional."], ok: [1, 3],
+      e: "Está al revés. Los federalistas apoyaban la Constitución y un gobierno nacional más fuerte. Los antifederalistas temían ese poder, defendían a los estados y exigían una Carta de Derechos.",
+      fix: "Los federalistas querían un gobierno nacional más fuerte, mientras que los antifederalistas querían limitar la autoridad nacional y proteger el poder de los estados." },
+    { t: "err", n: "18", s: ["La Declaración de Independencia, la Constitución y la Carta de Derechos", "fueron creadas", "con el mismo propósito."], ok: [2],
+      e: "Cada documento tiene un propósito distinto. La Declaración explicó la separación de Gran Bretaña. La Constitución creó la estructura del gobierno. La Carta de Derechos protege las libertades individuales y limita al gobierno.",
+      fix: "La Declaración de Independencia, la Constitución y la Carta de Derechos fueron creadas con propósitos diferentes." },
+    { t: "err", n: "19", s: ["Las protecciones contenidas en la Carta de Derechos", "no guardaban relación", "con las quejas que los colonos enumeraron en la Declaración de Independencia."], ok: [1],
+      e: "Muchas enmiendas responden a quejas coloniales: el alojamiento de soldados (Tercera), los registros de viviendas con órdenes generales (Cuarta) y la falta de juicio por jurado (Sexta y Séptima).",
+      fix: "Las protecciones contenidas en la Carta de Derechos respondían directamente a muchas de las quejas que los colonos enumeraron en la Declaración de Independencia." }
+  ] },
+  { id: "p2d", title: "República temprana", sub: "Enunciados 20–22", how: "Toca la parte del enunciado que contiene el error.", items: [
+    { t: "err", n: "20", s: ["Los federalistas y los demócrata-republicanos de los inicios de la República", "compartían las mismas creencias políticas", "que los partidos republicano y demócrata de hoy en día."], ok: [1],
+      e: "Eran partidos diferentes a los de hoy. Debatían los temas de su época: cuánto poder debía tener el gobierno nacional, cómo interpretar la Constitución, el banco nacional y el tipo de economía.",
+      fix: "Los federalistas y los demócrata-republicanos de los inicios de la República tenían creencias propias de su época y no eran los mismos partidos que el republicano y el demócrata de hoy." },
+    { t: "err", n: "21", s: ["Hamilton y Jefferson discrepaban sobre el banco nacional", "porque Jefferson defendía los poderes implícitos,", "mientras que Hamilton creía en una interpretación estricta de la Constitución."], ok: [1, 2],
+      e: "Está al revés. Hamilton defendía los poderes implícitos y la interpretación laxa, por eso apoyaba el banco. Jefferson creía en la interpretación estricta y decía que el banco era inconstitucional.",
+      fix: "Hamilton y Jefferson discrepaban sobre el banco nacional porque Hamilton defendía los poderes implícitos, mientras que Jefferson creía en una interpretación estricta de la Constitución." },
+    { t: "err", n: "22", s: ["La política de neutralidad de Washington", "y la Doctrina Monroe de Monroe", "tenían como objetivo fomentar la participación estadounidense", "en los conflictos políticos europeos."], ok: [2],
+      e: "Las dos políticas buscaban lo contrario: mantener a Estados Unidos fuera de los conflictos europeos. La Doctrina Monroe, además, advirtió a Europa que no colonizara ni interviniera en las Américas.",
+      fix: "La política de neutralidad de Washington y la Doctrina Monroe tenían como objetivo evitar la participación estadounidense en los conflictos políticos europeos." }
+  ] },
+  { id: "p2e", title: "La era de Jackson", sub: "Enunciados 23–25", how: "Toca la parte del enunciado que contiene el error.", items: [
+    { t: "err", n: "23", s: ["La democracia jacksoniana", "estableció el derecho al voto universal", "para todos los ciudadanos estadounidenses."], ok: [1, 2],
+      e: "El voto se amplió solo para los hombres blancos, porque se eliminaron los requisitos de propiedad. Las mujeres, los nativos americanos y casi todos los afroamericanos no podían votar.",
+      fix: "La democracia jacksoniana amplió el derecho al voto a más hombres blancos al eliminar los requisitos de propiedad." },
+    { t: "err", n: "24", s: ["Andrew Jackson", "apoyó la afirmación de Carolina del Sur", "de que los estados podían anular las leyes federales", "porque siempre antepuso los derechos de los estados a la autoridad federal."], ok: [1, 3],
+      e: "Jackson se opuso con firmeza a la anulación. Dijo que la Unión debía preservarse, que la ley federal es suprema, y amenazó con usar la fuerza para hacer cumplir los aranceles.",
+      fix: "Andrew Jackson se opuso a la afirmación de Carolina del Sur de que los estados podían anular las leyes federales, porque creía que la Unión y la autoridad federal debían preservarse." },
+    { t: "err", n: "25", s: ["La Ley de Remoción de Indios y el Sendero de las Lágrimas", "fueron el mismo acontecimiento,", "y los nativos americanos se reubicaron voluntariamente", "en los territorios occidentales."], ok: [1, 2],
+      e: "La Ley de Remoción de Indios (1830) fue la política aprobada por el Congreso. El Sendero de las Lágrimas (1838–1839) fue su resultado: el traslado forzoso de los cherokees, en el que murieron miles de personas.",
+      fix: "La Ley de Remoción de Indios estableció la política de expulsión, y el Sendero de las Lágrimas fue el traslado forzoso de los nativos americanos a los territorios occidentales que resultó de ella." }
+  ] }
+  ] },
+
+/* ------------------------------------------------------------------ */
+{ id: "p5", badge: "5", title: "Parte 5: La Declaración de Derechos",
+  intro: "Practica las diez enmiendas, aplícalas a situaciones y relaciónalas con las quejas de los colonos.",
+  secs: [
+  { id: "p5a", title: "A. Comprender las enmiendas", sub: "Las diez enmiendas", how: "Lee los derechos o protecciones y toca el número de la enmienda que los garantiza.", mix: true, tabla: "ans", items: [
+    { t: "pick", set: "enm", a: 0, q: "Libertad de religión, de expresión, de prensa, de reunión y de petición.", e: "La Primera Enmienda protege cinco libertades: religión, expresión, prensa, reunión y petición." },
+    { t: "pick", set: "enm", a: 1, q: "Derecho a poseer y portar armas.", e: "La Segunda Enmienda protege el derecho a poseer y portar armas." },
+    { t: "pick", set: "enm", a: 2, q: "El gobierno no puede obligar a los ciudadanos a alojar soldados en sus casas en tiempos de paz sin su consentimiento.", e: "La Tercera Enmienda responde a una queja colonial: las Leyes de Acuartelamiento obligaban a las colonias a dar alojamiento a los soldados británicos." },
+    { t: "pick", set: "enm", a: 3, q: "Protección contra registros e incautaciones irrazonables. Por lo general, las autoridades necesitan una orden judicial.", e: "La Cuarta Enmienda protege a las personas, sus casas y sus pertenencias contra registros sin justificación legal." },
+    { t: "pick", set: "enm", a: 4, q: "Derecho al debido proceso. Nadie puede ser juzgado dos veces por el mismo delito ni obligado a declarar contra sí mismo.", e: "La Quinta Enmienda protege a las personas acusadas: debido proceso, no a la doble incriminación y no a la autoincriminación." },
+    { t: "pick", set: "enm", a: 5, q: "En un caso penal: derecho a un juicio rápido y público, a un jurado imparcial y a un abogado.", e: "La Sexta Enmienda garantiza un juicio penal justo: rápido, público, con jurado imparcial y con abogado." },
+    { t: "pick", set: "enm", a: 6, q: "Derecho a un juicio con jurado en los casos civiles.", e: "La Séptima Enmienda lleva el juicio con jurado a los casos civiles, es decir, a las demandas entre personas o empresas." },
+    { t: "pick", set: "enm", a: 7, q: "Prohíbe las fianzas y multas excesivas y los castigos crueles e inusuales.", e: "La Octava Enmienda limita las fianzas, las multas y los castigos." },
+    { t: "pick", set: "enm", a: 8, q: "El pueblo tiene otros derechos además de los que la Constitución enumera.", e: "La Novena Enmienda dice que la lista de derechos de la Constitución no es completa: el pueblo conserva otros derechos." },
+    { t: "pick", set: "enm", a: 9, q: "Los poderes que la Constitución no delega al gobierno federal ni prohíbe a los estados quedan reservados a los estados o al pueblo.", e: "La Décima Enmienda protege los poderes reservados de los estados. Refuerza el federalismo." }
+  ] },
+  { id: "p5b", title: "B. Aplicación de la Carta de Derechos", sub: "Escenarios 43–57", how: "Primero toca la enmienda que se aplica. Después elige el derecho o la protección específica.", items: [
+    ap("43", "Un periódico publica un artículo criticando al presidente.", 1, "prensa", ["reun", "pet", "rel"], "Primera Enmienda, libertad de prensa: los periódicos pueden publicar críticas al gobierno."),
+    ap("44", "Los ciudadanos se reúnen pacíficamente para protestar contra una nueva ley.", 1, "reun", ["prensa", "rel", "armas"], "Primera Enmienda, libertad de reunión: las personas pueden reunirse y protestar de forma pacífica."),
+    ap("45", "Una persona elige practicar una religión diferente a la de los funcionarios del gobierno.", 1, "rel", ["exp", "reun", "noenum"], "Primera Enmienda, libertad de religión: el gobierno no puede imponer ni prohibir una religión."),
+    ap("46", "La policía entra y busca el hogar de una persona sin una orden judicial, consentimiento u otra justificación legal.", 4, "reg", ["sold", "auto", "cruel"], "Cuarta Enmienda: protege contra registros e incautaciones irrazonables. Normalmente se necesita una orden judicial."),
+    ap("47", "Un acusado se niega a declarar contra sí mismo.", 5, "auto", ["doble", "abog", "rapido"], "Quinta Enmienda: nadie está obligado a declarar contra sí mismo."),
+    ap("48", "Una persona acusada de un delito solicita un abogado.", 6, "abog", ["auto", "rapido", "civil"], "Sexta Enmienda: toda persona acusada de un delito tiene derecho a un abogado."),
+    ap("49", "Se le niega a un acusado un juicio penal rápido y público.", 6, "rapido", ["abog", "civil", "doble"], "Sexta Enmienda: en los casos penales el juicio debe ser rápido y público."),
+    ap("50", "Un juez impone una fianza excesivamente alta.", 8, "fianza", ["cruel", "doble", "reg"], "Octava Enmienda: prohíbe las fianzas excesivas."),
+    ap("51", "El gobierno intenta obligar a los ciudadanos a alojar soldados en tiempos de paz sin su consentimiento.", 3, "sold", ["reg", "armas", "estados"], "Tercera Enmienda: nadie puede ser obligado a alojar soldados en su casa en tiempos de paz."),
+    ap("52", "Una persona es procesada nuevamente por el mismo delito por el mismo gobierno después de haber sido absuelta.", 5, "doble", ["auto", "fianza", "rapido"], "Quinta Enmienda: protege contra la doble incriminación, es decir, ser juzgado dos veces por el mismo delito."),
+    ap("53", "Los ciudadanos presentan una petición solicitando al gobierno que cambie una ley.", 1, "pet", ["reun", "prensa", "exp"], "Primera Enmienda, derecho de petición: los ciudadanos pueden pedirle al gobierno que corrija o cambie algo."),
+    ap("54", "Los ciudadanos ejercen su derecho constitucionalmente protegido a poseer y portar armas.", 2, "armas", ["sold", "reun", "noenum"], "Segunda Enmienda: derecho a poseer y portar armas."),
+    ap("55", "Las personas solicitan un juicio con jurado en una demanda civil federal que cumpla con los requisitos.", 7, "civil", ["rapido", "abog", "fianza"], "Séptima Enmienda: juicio con jurado en los casos civiles. La Sexta se aplica a los casos penales."),
+    ap("56", "Un funcionario del gobierno afirma que los ciudadanos no tienen derechos más allá de los específicamente enumerados en la Constitución.", 9, "noenum", ["estados", "exp", "pet"], "Novena Enmienda: el pueblo conserva otros derechos aunque no estén escritos en la Constitución."),
+    ap("57", "Un estado ejerce un poder que no está delegado al gobierno federal ni prohibido a los estados.", 10, "estados", ["noenum", "armas", "civil"], "Décima Enmienda: los poderes no delegados al gobierno federal quedan reservados a los estados o al pueblo.")
+  ] },
+  { id: "p5c", title: "C. Vinculando las quejas coloniales con las protecciones constitucionales", sub: "5 quejas y pregunta 58", how: "Toca la protección constitucional que aborda este tema.", items: [
+    { t: "mc", sh: true, cat: "Queja colonial o práctica británica", q: "Alojamiento de soldados en casas coloniales",
+      o: ["Tercera Enmienda: prohíbe alojar soldados en casas particulares", "Segunda Enmienda: derecho a poseer y portar armas", "Octava Enmienda: prohíbe las fianzas excesivas y los castigos crueles", "Décima Enmienda: reserva poderes a los estados"], a: 0,
+      e: "Las Leyes de Acuartelamiento obligaban a las colonias a dar alojamiento y provisiones a los soldados británicos. La Tercera Enmienda prohíbe alojar soldados en una casa sin el consentimiento del dueño." },
+    { t: "mc", sh: true, cat: "Queja colonial o práctica británica", q: "Registro de viviendas mediante órdenes judiciales de asistencia",
+      o: ["Cuarta Enmienda: protege contra registros e incautaciones irrazonables", "Tercera Enmienda: prohíbe alojar soldados en casas particulares", "Quinta Enmienda: nadie está obligado a declarar contra sí mismo", "Primera Enmienda: libertad de expresión y de prensa"], a: 0,
+      e: "Con las órdenes de asistencia, los funcionarios británicos podían registrar cualquier casa en busca de contrabando. La Cuarta Enmienda exige una orden judicial específica y una causa probable." },
+    { t: "mc", sh: true, cat: "Queja colonial o práctica británica", q: "Negar a los colonos los beneficios del juicio por jurado",
+      o: ["Sexta y Séptima Enmiendas: garantizan el juicio por jurado", "Octava Enmienda: prohíbe las fianzas excesivas y los castigos crueles", "Cuarta Enmienda: protege contra registros irrazonables", "Novena Enmienda: el pueblo conserva otros derechos"], a: 0,
+      e: "Los británicos juzgaban a algunos colonos en tribunales sin jurado. La Sexta Enmienda garantiza el jurado en casos penales y la Séptima en casos civiles." },
+    { t: "mc", sh: true, cat: "Queja colonial o práctica británica", q: "Impuestos sin representación",
+      o: ["Artículo I: el Congreso, con representantes elegidos, aprueba los impuestos", "Segunda Enmienda: derecho a poseer y portar armas", "Octava Enmienda: prohíbe las fianzas excesivas", "Tercera Enmienda: prohíbe alojar soldados en casas particulares"], a: 0,
+      e: "La Constitución da al Congreso el poder de cobrar impuestos federales. Las leyes de impuestos deben comenzar en la Cámara de Representantes, cuyos miembros elige el pueblo." },
+    { t: "mc", sh: true, cat: "Queja colonial o práctica británica", q: "Restricciones gubernamentales a la crítica",
+      o: ["Primera Enmienda: libertad de expresión y de prensa", "Novena Enmienda: el pueblo conserva otros derechos", "Sexta Enmienda: juicio rápido y público", "Cuarta Enmienda: protege contra registros irrazonables"], a: 0,
+      e: "La Primera Enmienda protege el derecho a criticar al gobierno de palabra, por escrito y en protestas pacíficas." },
+    { t: "mc", sh: true, n: "58", q: "¿Cómo influyeron las experiencias de los colonos bajo el dominio británico en la creación de la Declaración de Derechos?",
+      o: ["Los colonos sufrieron abusos como el alojamiento de soldados y los registros de viviendas con órdenes generales. Por eso la Declaración de Derechos limita al gobierno y protege esas libertades.",
+          "Los colonos admiraban el poder del rey y del Parlamento. Por eso la Declaración de Derechos le da al gobierno federal más autoridad sobre los ciudadanos.",
+          "Las experiencias coloniales influyeron muy poco. La Declaración de Derechos se escribió sobre todo para organizar las tres ramas del gobierno y repartir sus tareas."], a: 0,
+      e: "Idea clave: cada abuso británico tiene una protección. Alojamiento de soldados, Tercera Enmienda. Registros, Cuarta. Juicios sin jurado, Sexta y Séptima. Castigo por criticar, Primera." }
+  ] }
+  ] },
+
+/* ------------------------------------------------------------------ */
+{ id: "p6", badge: "6", title: "Parte 6: Interpretación estricta frente a interpretación laxa de la Constitución",
+  intro: "Compara las creencias de Alexander Hamilton y Thomas Jefferson.",
+  secs: [
+  { id: "p6a", title: "Tabla: Hamilton y Jefferson", sub: "7 creencias políticas", how: "¿De quién es esta creencia? Toca Hamilton o Jefferson.", mix: true, tabla: "cat", items: [
+    { t: "pick", set: "hj", a: 0, cat: "Interpretación constitucional", q: "Interpretación laxa: el gobierno puede usar poderes implícitos, aunque no estén escritos en la Constitución.", e: "Hamilton leía la Constitución de forma laxa y se apoyaba en la Cláusula Necesaria y Apropiada." },
+    { t: "pick", set: "hj", a: 1, cat: "Interpretación constitucional", q: "Interpretación estricta: el gobierno solo puede hacer lo que la Constitución dice expresamente.", e: "Jefferson leía la Constitución de forma estricta: si un poder no está escrito, el gobierno federal no lo tiene." },
+    { t: "pick", set: "hj", a: 0, cat: "Banco nacional", q: "Lo apoyaba. Decía que el banco era necesario para manejar el dinero y las deudas de la nación.", e: "El banco nacional fue idea de Hamilton, el primer secretario del Tesoro." },
+    { t: "pick", set: "hj", a: 1, cat: "Banco nacional", q: "Se oponía. Decía que el banco era inconstitucional porque la Constitución no lo menciona.", e: "Jefferson decía que el Congreso no tenía el poder de crear un banco y que beneficiaría sobre todo a los ricos del noreste." },
+    { t: "pick", set: "hj", a: 0, cat: "Poder del gobierno federal", q: "Quería un gobierno federal fuerte.", e: "Hamilton creía que un gobierno federal fuerte daría orden y estabilidad económica al país." },
+    { t: "pick", set: "hj", a: 1, cat: "Poder del gobierno federal", q: "Quería un gobierno federal limitado.", e: "Jefferson temía que un gobierno federal fuerte amenazara la libertad de las personas." },
+    { t: "pick", set: "hj", a: 0, cat: "Poder de los gobiernos estatales", q: "Los estados debían tener menos poder que el gobierno nacional.", e: "Para Hamilton, el gobierno nacional debía estar por encima de los estados." },
+    { t: "pick", set: "hj", a: 1, cat: "Poder de los gobiernos estatales", q: "Los estados debían conservar más poder. Defendía los derechos de los estados.", e: "Jefferson confiaba más en los gobiernos estatales, que están más cerca del pueblo." },
+    { t: "pick", set: "hj", a: 0, cat: "Sistema económico preferido", q: "Una economía basada en la manufactura, el comercio y la banca.", e: "Hamilton quería un país de fábricas, comercio y bancos." },
+    { t: "pick", set: "hj", a: 1, cat: "Sistema económico preferido", q: "Una economía basada en la agricultura y en los pequeños agricultores.", e: "Jefferson imaginaba una nación de agricultores independientes." },
+    { t: "pick", set: "hj", a: 0, cat: "Simpatías extranjeras", q: "Gran Bretaña", e: "Hamilton prefería a Gran Bretaña, el principal socio comercial de Estados Unidos." },
+    { t: "pick", set: "hj", a: 1, cat: "Simpatías extranjeras", q: "Francia", e: "Jefferson simpatizaba con Francia, aliada en la Guerra de Independencia, y con su revolución." },
+    { t: "pick", set: "hj", a: 0, cat: "Partido político", q: "Federalista", e: "Hamilton fue el líder del Partido Federalista." },
+    { t: "pick", set: "hj", a: 1, cat: "Partido político", q: "Demócrata-republicano", e: "Jefferson fundó, junto con James Madison, el Partido Demócrata-Republicano." }
+  ] },
+  { id: "p6b", title: "Preguntas 59–65", sub: "Interpretación, poderes implícitos y el banco", how: "Toca la mejor respuesta. Es la que podrías escribir en el examen.", items: [
+    { t: "mc", sh: true, n: "59", q: "¿Qué significa interpretar la Constitución de forma estricta?",
+      o: ["Que el gobierno federal solo puede hacer lo que la Constitución dice expresamente.", "Que el gobierno federal puede hacer todo lo que la Constitución no prohíbe.", "Que solo la Corte Suprema puede leer y explicar la Constitución."], a: 0,
+      e: "Estricta: solo cuentan los poderes enumerados, los que están escritos. Era la postura de Jefferson." },
+    { t: "mc", sh: true, n: "60", q: "¿Qué significa interpretar la Constitución de forma laxa?",
+      o: ["Que el gobierno federal puede usar poderes que no están escritos, si son necesarios para cumplir sus poderes enumerados.", "Que el gobierno federal solo puede usar los poderes escritos palabra por palabra en la Constitución.", "Que cada estado puede decidir por su cuenta qué partes de la Constitución quiere obedecer y cuáles no."], a: 0,
+      e: "Laxa: la Constitución permite más de lo que dice de forma literal. Era la postura de Hamilton." },
+    { t: "mc", sh: true, n: "61", q: "¿Qué son los poderes implícitos?",
+      o: ["Poderes que no están escritos en la Constitución, pero que el Congreso necesita para ejercer sus poderes enumerados.", "Poderes que la Constitución enumera de forma clara, como cobrar impuestos y declarar la guerra.", "Poderes que la Décima Enmienda reserva solamente a los gobiernos estatales y nunca al Congreso."], a: 0,
+      e: "Los poderes implícitos vienen de la Cláusula Necesaria y Apropiada, también llamada cláusula elástica." },
+    { t: "mc", sh: true, n: "62", q: "¿Cómo apoyó la Cláusula Necesaria y Apropiada el argumento de Hamilton a favor de un banco nacional?",
+      o: ["La cláusula permite al Congreso aprobar leyes necesarias para ejercer sus poderes. Un banco ayudaba a cobrar impuestos y pedir préstamos, así que era constitucional.", "La cláusula menciona el banco nacional por su nombre, así que el Congreso estaba obligado a crearlo de inmediato y no podía negarse.", "La cláusula entrega a los estados el poder de crear bancos, y Hamilton quería que cada estado tuviera su propio banco nacional."], a: 0,
+      e: "Hamilton razonó así: cobrar impuestos y pedir préstamos son poderes enumerados; el banco es un medio necesario y apropiado para ejercerlos; por lo tanto, crear el banco es un poder implícito." },
+    { t: "mc", sh: true, n: "63", q: "¿Por qué creía Jefferson que el banco nacional era inconstitucional?",
+      o: ["Porque la Constitución no le da expresamente al Congreso el poder de crear un banco, y ese poder queda reservado a los estados.", "Porque la Constitución prohíbe de forma expresa todos los bancos, tanto los nacionales como los estatales y los privados.", "Porque creía que solo el presidente, y no el Congreso, tenía el poder constitucional de crear un banco nacional."], a: 0,
+      e: "Jefferson aplicó la interpretación estricta: el banco podía ser útil, pero no era necesario, y los poderes no delegados quedan reservados a los estados o al pueblo, que es el principio de la Décima Enmienda." },
+    { t: "mc", sh: true, n: "64", q: "¿Cómo creó la Compra de Luisiana un dilema constitucional para Jefferson?",
+      o: ["La Constitución no dice que el presidente pueda comprar territorio. Para comprar Luisiana, Jefferson tuvo que usar una interpretación laxa.", "La Constitución prohibía negociar con Francia, y Jefferson tuvo que pedir permiso a la Corte Suprema antes de firmar.", "La compra obligaba a crear un nuevo banco nacional para pagarla, y Jefferson no quería darle la razón a Hamilton."], a: 0,
+      e: "Jefferson actuó en contra de sus propias ideas estrictas. Aceptó la compra en 1803 porque duplicaba el tamaño del país y aseguraba el río Misisipi y el puerto de Nueva Orleans. Se apoyó en el poder de hacer tratados." },
+    { t: "mc", sh: true, n: "65", q: "Explique cómo el desacuerdo entre Hamilton y Jefferson contribuyó a la formación de los partidos políticos.",
+      o: ["Sus desacuerdos sobre el banco, el poder federal y la economía dividieron a los líderes en dos grupos: los federalistas y los demócrata-republicanos.", "Sus desacuerdos terminaron cuando Washington creó un solo partido nacional para unir a los seguidores de Hamilton y de Jefferson.", "Sus desacuerdos llevaron a escribir una nueva Constitución, que ordenaba la creación de dos partidos políticos para todas las elecciones."], a: 0,
+      e: "Los federalistas siguieron a Hamilton y los demócrata-republicanos a Jefferson. Los seguidores de cada uno se organizaron para ganar elecciones. Así nacieron los dos primeros partidos políticos del país." }
+  ] }
+  ] },
+
+/* ------------------------------------------------------------------ */
+{ id: "p7", badge: "7", title: "Parte 7: Desarrollo de los partidos políticos",
+  intro: "Compara los dos principales partidos políticos estadounidenses: los federalistas y los demócratas-republicanos.",
+  secs: [
+  { id: "p7a", title: "Tabla: federalistas y demócratas-republicanos", sub: "7 características", how: "¿A qué partido describe? Toca el partido.", mix: true, tabla: "cat", items: [
+    { t: "pick", set: "fd", a: 0, cat: "Líderes principales", q: "Alexander Hamilton y John Adams", e: "Hamilton y Adams fueron los líderes federalistas." },
+    { t: "pick", set: "fd", a: 1, cat: "Líderes principales", q: "Thomas Jefferson y James Madison", e: "Jefferson y Madison fundaron el Partido Demócrata-Republicano." },
+    { t: "pick", set: "fd", a: 0, cat: "Interpretación constitucional", q: "Interpretación laxa de la Constitución", e: "Los federalistas aceptaban los poderes implícitos." },
+    { t: "pick", set: "fd", a: 1, cat: "Interpretación constitucional", q: "Interpretación estricta de la Constitución", e: "Los demócratas-republicanos querían que el gobierno usara solo los poderes escritos." },
+    { t: "pick", set: "fd", a: 0, cat: "Nivel preferido de poder federal", q: "Un gobierno federal fuerte", e: "Los federalistas querían un gobierno nacional fuerte." },
+    { t: "pick", set: "fd", a: 1, cat: "Nivel preferido de poder federal", q: "Un gobierno federal limitado y más poder para los estados", e: "Los demócratas-republicanos defendían los derechos de los estados." },
+    { t: "pick", set: "fd", a: 0, cat: "Creencias económicas", q: "Una economía de manufactura, comercio y banca", e: "Los federalistas apoyaban la industria, el comercio y los bancos." },
+    { t: "pick", set: "fd", a: 1, cat: "Creencias económicas", q: "Una economía basada en la agricultura", e: "Los demócratas-republicanos veían a los agricultores como la base del país." },
+    { t: "pick", set: "fd", a: 0, cat: "Cargo en el banco nacional", q: "A favor del banco nacional", e: "Los federalistas apoyaban el banco nacional de Hamilton." },
+    { t: "pick", set: "fd", a: 1, cat: "Cargo en el banco nacional", q: "En contra del banco nacional", e: "Los demócratas-republicanos consideraban inconstitucional el banco nacional." },
+    { t: "pick", set: "fd", a: 0, cat: "Simpatías extranjeras", q: "Gran Bretaña", e: "Los federalistas preferían a Gran Bretaña, por el comercio." },
+    { t: "pick", set: "fd", a: 1, cat: "Simpatías extranjeras", q: "Francia", e: "Los demócratas-republicanos simpatizaban con Francia y con su revolución." },
+    { t: "pick", set: "fd", a: 0, cat: "Partidarios típicos", q: "Comerciantes, banqueros y fabricantes, sobre todo en las ciudades del noreste", e: "Los federalistas tenían su apoyo en el noreste comercial." },
+    { t: "pick", set: "fd", a: 1, cat: "Partidarios típicos", q: "Agricultores y artesanos, sobre todo en el sur y en el oeste", e: "Los demócratas-republicanos tenían su apoyo entre los agricultores del sur y del oeste." }
+  ] },
+  { id: "p7b", title: "¿Quién lo apoyaría?", sub: "Afirmaciones 66–71", how: "Toca el partido político que apoyaría con mayor probabilidad esta afirmación.", items: [
+    { t: "pick", set: "fd", a: 0, n: "66", q: "“Estados Unidos necesita un gobierno nacional fuerte para mantener la estabilidad.”", e: "Un gobierno nacional fuerte era la idea central de los federalistas." },
+    { t: "pick", set: "fd", a: 1, n: "67", q: "“La Constitución no autoriza específicamente al Congreso a crear un banco nacional.”", e: "Es el argumento de la interpretación estricta, el de Jefferson y los demócratas-republicanos." },
+    { t: "pick", set: "fd", a: 0, n: "68", q: "“Deben fomentarse la manufactura, la banca y el comercio.”", e: "Era el plan económico de Hamilton y de los federalistas." },
+    { t: "pick", set: "fd", a: 1, n: "69", q: "“Los gobiernos estatales deben conservar una autoridad política significativa.”", e: "Los demócratas-republicanos defendían los derechos de los estados." },
+    { t: "pick", set: "fd", a: 0, n: "70", q: "“El gobierno federal puede ejercer poderes implícitos.”", e: "Los poderes implícitos son parte de la interpretación laxa de los federalistas." },
+    { t: "pick", set: "fd", a: 1, n: "71", q: "“La agricultura debe seguir siendo la base de la economía estadounidense.”", e: "Jefferson y los demócratas-republicanos querían una nación de agricultores." }
+  ] },
+  { id: "p7c", title: "Preguntas de análisis", sub: "Preguntas 72–75", how: "Toca la mejor respuesta. Es la que podrías escribir en el examen.", items: [
+    { t: "mc", sh: true, n: "72", q: "¿Por qué George Washington advirtió contra los partidos políticos en su Discurso de Despedida?",
+      o: ["Porque creía que los partidos dividirían a la nación y pondrían sus propios intereses por encima del bien común.", "Porque creía que los partidos darían demasiado poder a los estados pequeños dentro del Senado.", "Porque quería que su propio partido, el Federalista, fuera el único partido permitido en el país."], a: 0,
+      e: "Washington temía que la lealtad al partido fuera más fuerte que la lealtad al país, y que las divisiones debilitaran al gobierno." },
+    { t: "mc", sh: true, n: "73", q: "¿Cómo aumentaron las Leyes de Extranjería y Sedición las tensiones entre los partidos políticos?",
+      o: ["Los federalistas las usaron para castigar a quienes criticaban al gobierno. Los demócratas-republicanos dijeron que violaban la Primera Enmienda.", "Los demócratas-republicanos las aprobaron para expulsar a los líderes federalistas del Congreso y del gabinete del presidente Adams.", "Los dos partidos las apoyaron al principio, pero se pelearon después por el dinero que costaba aplicarlas en cada estado."], a: 0,
+      e: "Las leyes (1798) se aprobaron con el presidente John Adams. Jefferson y Madison respondieron con las Resoluciones de Kentucky y Virginia." },
+    { t: "mc", sh: true, n: "74", q: "¿Por qué a las elecciones de 1800 se las conoce a veces como la Revolución de 1800?",
+      o: ["Porque el poder pasó de un partido a otro, de los federalistas a los demócratas-republicanos, de forma pacífica.", "Porque los demócratas-republicanos tomaron el gobierno por la fuerza después de perder la votación.", "Porque ese año se aprobó una nueva Constitución que reemplazó a la de 1787."], a: 0,
+      e: "Jefferson venció a Adams y Adams entregó el poder sin violencia. Fue la primera transferencia pacífica de poder entre partidos rivales." },
+    { t: "mc", sh: true, n: "75", q: "¿En qué se diferenciaban los federalistas y los antifederalistas de los federalistas y los demócrata-republicanos?",
+      o: ["Los primeros debatieron si se debía ratificar la Constitución. Los segundos fueron partidos políticos que debatieron cómo interpretarla y cómo gobernar.", "Los primeros fueron partidos políticos organizados. Los segundos fueron grupos que debatieron la independencia de Gran Bretaña.", "No había ninguna diferencia: eran los mismos dos grupos, con las mismas ideas, pero con nombres nuevos."], a: 0,
+      e: "Federalistas contra antifederalistas: 1787–1788, el debate de la ratificación y la Carta de Derechos. Federalistas contra demócrata-republicanos: década de 1790, los primeros partidos políticos." }
+  ] }
+  ] },
+
+/* ------------------------------------------------------------------ */
+{ id: "p8", badge: "8", title: "Parte 8: Casos emblemáticos de la Corte Suprema",
+  intro: "Repasa la cuestión constitucional, la decisión judicial y la importancia histórica de cada caso.",
+  secs: [
+  { id: "p8a", title: "Tabla: los cuatro casos", sub: "Cuestión, decisión e importancia", how: "¿A qué caso corresponde? Toca el caso.", mix: true, tabla: "ans", items: [
+    { t: "pick", set: "casos", a: 0, cat: "Cuestión constitucional", q: "¿Puede la Corte Suprema declarar inconstitucional una ley aprobada por el Congreso?", e: "Marbury pidió a la Corte que obligara a entregarle su nombramiento de juez de paz. La Corte tuvo que decidir si la ley que le daba ese poder era constitucional." },
+    { t: "pick", set: "casos", a: 0, cat: "Decisión judicial", q: "La Corte declaró inconstitucional una parte de la Ley Judicial de 1789 y no ordenó entregar el nombramiento.", e: "Fue la primera vez que la Corte Suprema anuló una ley del Congreso." },
+    { t: "pick", set: "casos", a: 0, cat: "Importancia histórica", q: "Estableció la revisión judicial y fortaleció al poder judicial como rama igual a las otras dos.", e: "Desde Marbury contra Madison, la Corte puede decidir si las leyes respetan la Constitución." },
+    { t: "pick", set: "casos", a: 1, cat: "Cuestión constitucional", q: "¿Puede el Congreso crear un banco nacional? ¿Puede un estado cobrarle impuestos a ese banco?", e: "Maryland quiso cobrar impuestos a la sucursal del banco nacional y el cajero McCulloch se negó a pagar." },
+    { t: "pick", set: "casos", a: 1, cat: "Decisión judicial", q: "El banco nacional es constitucional por los poderes implícitos, y un estado no puede gravarlo.", e: "La Corte usó la Cláusula Necesaria y Apropiada y la Cláusula de Supremacía." },
+    { t: "pick", set: "casos", a: 1, cat: "Importancia histórica", q: "Reforzó los poderes implícitos del Congreso y la supremacía del gobierno federal sobre los estados.", e: "McCulloch contra Maryland confirmó la interpretación laxa de Hamilton." },
+    { t: "pick", set: "casos", a: 2, cat: "Cuestión constitucional", q: "¿Quién regula el comercio entre los estados: un estado, que dio un monopolio de barcos de vapor, o el Congreso?", e: "Nueva York había otorgado un monopolio de barcos de vapor, y Ogden tenía una licencia de ese monopolio. Gibbons tenía una licencia federal." },
+    { t: "pick", set: "casos", a: 2, cat: "Decisión judicial", q: "El poder de regular el comercio interestatal, incluida la navegación, pertenece al Congreso. El monopolio estatal quedó anulado.", e: "La Corte aplicó la Cláusula de Comercio a favor del gobierno federal." },
+    { t: "pick", set: "casos", a: 2, cat: "Importancia histórica", q: "Amplió el poder federal sobre el comercio y ayudó a crear una economía nacional.", e: "Con Gibbons contra Ogden, los estados no pudieron bloquear el comercio entre ellos." },
+    { t: "pick", set: "casos", a: 3, cat: "Cuestión constitucional", q: "¿Puede un estado imponer sus leyes dentro del territorio de la nación Cherokee?", e: "Georgia arrestó a Samuel Worcester, un misionero que vivía en territorio cherokee sin licencia del estado." },
+    { t: "pick", set: "casos", a: 3, cat: "Decisión judicial", q: "Las leyes del estado no tienen fuerza en territorio cherokee. Solo el gobierno federal trata con las naciones nativas.", e: "La Corte reconoció a la nación Cherokee como una comunidad política distinta." },
+    { t: "pick", set: "casos", a: 3, cat: "Importancia histórica", q: "Reconoció la soberanía de una nación nativa, pero el presidente Jackson no hizo cumplir la decisión y la expulsión continuó.", e: "Worcester contra Georgia mostró un límite de la Corte: depende del poder ejecutivo para hacer cumplir sus decisiones." }
+  ] },
+  { id: "p8b", title: "Identifique el caso judicial", sub: "Preguntas 76–80", how: "Toca el caso de la Corte Suprema.", items: [
+    { t: "pick", set: "casos", a: 0, n: "76", q: "Estableció el principio de revisión judicial.", e: "Marbury contra Madison (1803): la Corte puede declarar inconstitucional una ley." },
+    { t: "pick", set: "casos", a: 1, n: "77", q: "Determinó que un estado no podía gravar con impuestos al banco nacional.", e: "McCulloch contra Maryland (1819): Maryland no podía cobrar impuestos al banco nacional." },
+    { t: "pick", set: "casos", a: 2, n: "78", q: "Reforzó la autoridad del Congreso para regular el comercio interestatal.", e: "Gibbons contra Ogden (1824): el comercio entre estados lo regula el Congreso." },
+    { t: "pick", set: "casos", a: 3, n: "79", q: "Determinó que las leyes de Georgia no tenían fuerza dentro del territorio Cherokee.", e: "Worcester contra Georgia (1832)." },
+    { t: "pick", set: "casos", a: 1, n: "80", q: "Reforzó el uso constitucional de los poderes implícitos.", e: "McCulloch contra Maryland (1819): el Congreso podía crear un banco aunque la Constitución no lo mencione." }
+  ] },
+  { id: "p8c", title: "Preguntas de análisis", sub: "Preguntas 81–84", how: "Toca la mejor respuesta. Es la que podrías escribir en el examen.", items: [
+    { t: "mc", sh: true, n: "81", q: "¿Cómo demuestra la revisión judicial el sistema de controles y equilibrios?",
+      o: ["El poder judicial puede limitar a los poderes legislativo y ejecutivo al declarar inconstitucionales sus leyes o sus actos.", "El poder judicial puede escribir leyes nuevas cuando el Congreso y el presidente no se ponen de acuerdo.", "El presidente puede revisar las decisiones de la Corte Suprema y cambiarlas si las considera equivocadas."], a: 0,
+      e: "Controles y equilibrios significa que una rama limita a otra. Con la revisión judicial, la Corte controla al Congreso y al presidente." },
+    { t: "mc", sh: true, n: "82", q: "¿Cómo fortalecieron la autoridad federal los casos McCulloch contra Maryland y Gibbons contra Ogden?",
+      o: ["McCulloch confirmó los poderes implícitos y que un estado no puede gravar una institución federal. Gibbons confirmó que el Congreso regula el comercio interestatal.", "McCulloch dio a los estados el control de los bancos. Gibbons permitió a cada estado regular a su manera el comercio con los estados vecinos.", "Los dos casos decidieron que la Corte Suprema, y no el Congreso, debe aprobar los impuestos y las leyes de comercio."], a: 0,
+      e: "En los dos casos, cuando la ley federal y la ley estatal chocaron, ganó la federal." },
+    { t: "mc", sh: true, n: "83", q: "¿De qué manera entró en conflicto el caso Worcester contra Georgia con las políticas de expulsión de los indígenas respaldadas por Andrew Jackson?",
+      o: ["La Corte decidió que Georgia no tenía autoridad en territorio cherokee, pero Jackson no hizo cumplir la decisión y siguió adelante con la expulsión.", "La Corte ordenó trasladar a los cherokees al oeste, pero Jackson se negó porque quería proteger sus tierras ancestrales.", "La Corte decidió que solo Georgia podía negociar con los cherokees, y Jackson quería que lo hiciera el Congreso."], a: 0,
+      e: "La decisión protegía a la nación Cherokee, pero sin el apoyo del presidente no se cumplió. La expulsión continuó y terminó en el Sendero de las Lágrimas." },
+    { t: "mc", sh: true, n: "84", q: "¿Cómo influyó el presidente de la Corte Suprema, John Marshall, en el poder del gobierno federal?",
+      o: ["Sus decisiones fortalecieron al gobierno federal y a la Corte: revisión judicial, poderes implícitos y control federal del comercio interestatal.", "Sus decisiones debilitaron al gobierno federal, porque casi siempre dieron la razón a los estados frente al Congreso.", "Sus decisiones no cambiaron el poder federal, porque la Corte de su época solo resolvía casos entre personas."], a: 0,
+      e: "Marshall dirigió la Corte en Marbury, McCulloch, Gibbons y Worcester. En conjunto, esos casos aumentaron el poder nacional." }
+  ] }
+  ] },
+
+/* ------------------------------------------------------------------ */
+{ id: "p9", badge: "9", title: "Parte 9: Autoridad federal frente a derechos de los estados",
+  intro: "Para cada evento, identifica el desacuerdo sobre el poder gubernamental y su resultado.",
+  secs: [
+  { id: "p9a", title: "Tabla: eventos, conflictos y resultados", sub: "8 eventos", how: "Primero toca el conflicto por el poder gubernamental. Después toca el resultado.", tabla: "two", items: [
+    ev("La rebelión de Shays", 0, "La rebelión de Shays (1786–1787) convenció a muchos líderes de que el país necesitaba un gobierno nacional más fuerte."),
+    ev("Convención Constitucional", 1, "En 1787 los delegados escribieron la Constitución, que reemplazó a los Artículos de la Confederación."),
+    ev("Creación del banco nacional", 2, "El banco (1791) fue la primera gran disputa entre la interpretación laxa y la estricta."),
+    ev("Rebelión del whisky", 3, "En 1794 el gobierno federal demostró una fuerza que no tenía en la época de la rebelión de Shays."),
+    ev("McCulloch contra Maryland", 4, "McCulloch contra Maryland (1819): poderes implícitos y supremacía de la ley federal."),
+    ev("Gibbons contra Ogden", 5, "Gibbons contra Ogden (1824): el comercio interestatal pertenece al Congreso."),
+    ev("Crisis de anulación", 6, "En 1832 Carolina del Sur intentó anular los aranceles federales. La crisis terminó en 1833."),
+    ev("Worcester contra Georgia", 7, "Worcester contra Georgia (1832): la decisión no se cumplió, y la expulsión terminó en el Sendero de las Lágrimas.")
+  ] },
+  { id: "p9b", title: "Conexiones históricas", sub: "Preguntas 85–91", how: "Toca la mejor respuesta. Es la que podrías escribir en el examen.", items: [
+    { t: "mc", sh: true, n: "85", q: "¿Por qué los estadounidenses temían inicialmente la creación de un gobierno nacional fuerte?",
+      o: ["Por su experiencia con el rey y el Parlamento británicos: temían que un gobierno fuerte abusara de su poder y les quitara libertades.", "Porque pensaban que un gobierno fuerte obligaría a todos los estados a volver a unirse a Gran Bretaña y a pagar sus deudas.", "Porque los Artículos de la Confederación ya habían creado un gobierno demasiado fuerte y querían debilitarlo."], a: 0,
+      e: "Por ese temor, el primer gobierno, bajo los Artículos de la Confederación, fue débil a propósito." },
+    { t: "mc", sh: true, n: "86", q: "¿Cómo estableció la Constitución un gobierno federal más fuerte al tiempo que preservaba la autoridad estatal?",
+      o: ["Dio al gobierno federal poderes como cobrar impuestos y regular el comercio, y con el federalismo dejó otros poderes a los estados.", "Dio todos los poderes al gobierno federal y permitió a los estados conservar solamente sus banderas, sus nombres y sus capitales.", "Dio a cada estado el derecho de anular cualquier ley federal con la que su gobierno no estuviera de acuerdo."], a: 0,
+      e: "Federalismo: el poder se reparte entre el gobierno nacional y los estados. La Décima Enmienda reserva a los estados los poderes no delegados. Algunos poderes son federales, otros estatales y otros compartidos." },
+    { t: "mc", sh: true, n: "87", q: "¿Por qué se opuso Carolina del Sur al Arancel de 1828?",
+      o: ["Porque subía el precio de los productos importados que compraba el Sur y beneficiaba a los fabricantes del Norte.", "Porque bajaba el precio del algodón del Norte y beneficiaba a los agricultores de las colonias del centro.", "Porque prohibía la esclavitud en todos los territorios nuevos al oeste del río Misisipi."], a: 0,
+      e: "El Sur lo llamó el Arancel de las Abominaciones. Además temía que Europa, en respuesta, comprara menos algodón del Sur." },
+    { t: "mc", sh: true, n: "88", q: "¿Qué es la anulación?",
+      o: ["La idea de que un estado puede declarar inválida, dentro de sus fronteras, una ley federal.", "El poder de la Corte Suprema de declarar inconstitucional una ley aprobada por el Congreso.", "El poder del presidente de rechazar un proyecto de ley antes de que se convierta en ley."], a: 0,
+      e: "No la confundas: cuando la Corte anula una ley es revisión judicial, y cuando el presidente rechaza una ley es veto. La anulación la reclamaban los estados, y John C. Calhoun fue su defensor." },
+    { t: "mc", sh: true, n: "89", q: "¿Por qué Andrew Jackson se opuso al intento de Carolina del Sur de anular los aranceles federales?",
+      o: ["Porque creía que la ley federal es suprema y que, si los estados podían anular leyes, la Unión se rompería.", "Porque creía que los aranceles eran demasiado bajos y quería castigar a los fabricantes del Norte.", "Porque creía que solo el presidente, y no los estados ni el Congreso, podía anular las leyes federales."], a: 0,
+      e: "Jackson consideró la anulación una amenaza para la Unión y pidió al Congreso autorización para usar la fuerza." },
+    { t: "mc", sh: true, n: "90", q: "Compare la respuesta de Washington a la Rebelión del Whisky con la respuesta de Jackson a la Crisis de la Anulación. ¿Qué demostraron ambas respuestas acerca de la autoridad federal?",
+      o: ["Los dos presidentes usaron o amenazaron con usar la fuerza militar. Demostraron que el gobierno federal puede hacer cumplir sus leyes.", "Los dos presidentes cedieron ante las protestas. Demostraron que los estados pueden ignorar las leyes federales.", "Los dos presidentes pidieron a la Corte Suprema que decidiera. Demostraron que el poder ejecutivo no puede actuar solo."], a: 0,
+      e: "Washington envió la milicia a Pensilvania. Jackson amenazó con enviar tropas a Carolina del Sur. En los dos casos se cumplió la ley federal." },
+    { t: "mc", sh: true, n: "91", q: "¿Cómo se relacionaba la Cláusula de Supremacía con la Crisis de la Anulación?",
+      o: ["La cláusula dice que la Constitución y las leyes federales son la ley suprema del país, así que un estado no puede anular una ley federal.", "La cláusula dice que las leyes estatales son superiores a las federales cuando un estado las aprueba por mayoría.", "La cláusula dice que el presidente es la autoridad suprema y puede cambiar los aranceles sin el Congreso."], a: 0,
+      e: "La Cláusula de Supremacía está en el Artículo VI. Era el argumento principal contra la anulación." }
+  ] }
+  ] },
+
+/* ------------------------------------------------------------------ */
+{ id: "p10", badge: "10", title: "Parte 10: Libre empresa y políticas económicas",
+  intro: "Repasa los conceptos económicos y cómo se relacionan con la historia estadounidense.",
+  secs: [
+  { id: "p10a", title: "A. Comprensión de conceptos económicos", sub: "Definición y ejemplo histórico", how: "¿A qué concepto económico corresponde? Toca el concepto.", mix: true, tabla: "ans", items: [
+    { t: "pick", set: "econ3", a: 0, cat: "Definición", q: "Sistema económico en el que las colonias son la fuente de materias primas y el mercado para la madre patria.", e: "En el mercantilismo, las colonias existen para enriquecer a la madre patria." },
+    { t: "pick", set: "econ3", a: 0, cat: "Ejemplo histórico", q: "Las Leyes de Navegación obligaban a las colonias a comerciar ciertos productos, como el tabaco, solo con Inglaterra.", e: "Las Leyes de Navegación son un ejemplo claro del mercantilismo británico." },
+    { t: "pick", set: "econ3", a: 1, cat: "Definición", q: "Sistema económico en el que las personas y las empresas privadas deciden qué producir, comprar y vender, con poca intervención del gobierno.", e: "La libre empresa se basa en la propiedad privada, la competencia y las ganancias." },
+    { t: "pick", set: "econ3", a: 1, cat: "Ejemplo histórico", q: "Después de la independencia, los estadounidenses pudieron abrir negocios y fábricas y comerciar con otros países.", e: "Sin las restricciones británicas, los ciudadanos pudieron tomar sus propias decisiones económicas." },
+    { t: "pick", set: "econ3", a: 2, cat: "Definición", q: "Impuesto que se cobra sobre los productos importados.", e: "Un arancel sube el precio de los productos extranjeros y protege a los fabricantes del país." },
+    { t: "pick", set: "econ3", a: 2, cat: "Ejemplo histórico", q: "En 1828 el Congreso subió los impuestos a los productos importados, y la protesta de Carolina del Sur llevó a la Crisis de la Anulación.", e: "El Arancel de 1828 fue llamado por el Sur el Arancel de las Abominaciones." }
+  ] },
+  { id: "p10b", title: "B. Comparación de sistemas económicos", sub: "5 características", how: "¿Describe al mercantilismo o a la libre empresa? Toca el sistema.", mix: true, tabla: "cat", items: [
+    { t: "pick", set: "ml", a: 0, cat: "Papel del gobierno", q: "El gobierno controla y regula estrictamente el comercio y la economía.", e: "En el mercantilismo, el gobierno dirige la economía para beneficiar a la nación." },
+    { t: "pick", set: "ml", a: 1, cat: "Papel del gobierno", q: "El gobierno tiene un papel limitado: protege la propiedad y hace cumplir las leyes y los contratos.", e: "En la libre empresa, el gobierno pone las reglas básicas y deja las decisiones a las personas." },
+    { t: "pick", set: "ml", a: 0, cat: "Finalidad de la actividad económica", q: "Enriquecer a la madre patria: acumular oro y plata y exportar más de lo que se importa.", e: "En el mercantilismo, la riqueza es de la nación, no de las personas." },
+    { t: "pick", set: "ml", a: 1, cat: "Finalidad de la actividad económica", q: "Que las personas y las empresas obtengan ganancias y satisfagan lo que quieren los consumidores.", e: "En la libre empresa, la ganancia es el incentivo para producir." },
+    { t: "pick", set: "ml", a: 0, cat: "El papel de la competencia", q: "La competencia es limitada: el gobierno otorga monopolios y protege a sus propios comerciantes.", e: "El mercantilismo evita la competencia para asegurar las ganancias de la madre patria." },
+    { t: "pick", set: "ml", a: 1, cat: "El papel de la competencia", q: "Las empresas compiten entre sí, lo que produce mejores precios y mejor calidad.", e: "La competencia es una de las bases de la libre empresa." },
+    { t: "pick", set: "ml", a: 0, cat: "Libertad económica individual", q: "Poca libertad: el gobierno limita qué se puede producir y con quién se puede comerciar.", e: "En el mercantilismo, los colonos no podían elegir libremente sus negocios ni sus socios comerciales." },
+    { t: "pick", set: "ml", a: 1, cat: "Libertad económica individual", q: "Mucha libertad: cada persona decide qué producir, qué comprar, qué vender y en qué trabajar.", e: "La libertad de elegir es la idea central de la libre empresa." },
+    { t: "pick", set: "ml", a: 0, cat: "Restricciones al comercio", q: "Muchas restricciones: las leyes obligan a las colonias a comerciar sobre todo con la madre patria.", e: "Las Leyes de Navegación son el ejemplo de estas restricciones." },
+    { t: "pick", set: "ml", a: 1, cat: "Restricciones al comercio", q: "Pocas restricciones: el comercio es abierto y cada quien elige con quién comerciar.", e: "En la libre empresa, el comercio tiene pocas barreras." }
+  ] },
+  { id: "p10c", title: "Preguntas 92–95", sub: "Mercantilismo y libre empresa", how: "Toca la mejor respuesta. Es la que podrías escribir en el examen.", items: [
+    { t: "mc", sh: true, n: "92", q: "¿Cómo restringieron las políticas mercantilistas británicas la libertad económica colonial?",
+      o: ["Las Leyes de Navegación obligaban a los colonos a comerciar ciertos productos solo con Inglaterra.", "Las Leyes de Navegación prohibían a los colonos cultivar tabaco, arroz y otros productos agrícolas.", "Las Leyes de Navegación obligaban a los colonos a vender sus productos solamente a Francia y a España."], a: 0,
+      e: "Los colonos no podían elegir libremente a quién vender ni a quién comprar, y tampoco podían fabricar ciertos productos. Las ganancias eran para la madre patria." },
+    { t: "mc", sh: true, n: "93", q: "¿Cómo beneficia la competencia a los consumidores en un sistema de libre empresa?",
+      o: ["Las empresas compiten por los clientes, así que ofrecen precios más bajos, mejor calidad y más opciones.", "El gobierno fija el mismo precio para todas las empresas, así que los consumidores nunca pagan de más.", "Una sola empresa controla cada producto, así que los consumidores siempre saben dónde comprar."], a: 0,
+      e: "Si una empresa cobra demasiado o vende algo malo, los clientes se van con otra." },
+    { t: "mc", sh: true, n: "94", q: "¿Por qué es importante la propiedad privada para la libre empresa?",
+      o: ["Porque las personas pueden ser dueñas de tierras y negocios y quedarse con sus ganancias, lo que las motiva a trabajar e invertir.", "Porque permite al gobierno ser dueño de las fábricas y repartir las ganancias entre todos los ciudadanos.", "Porque impide que las personas vendan sus tierras o sus negocios sin el permiso de su estado."], a: 0,
+      e: "Sin propiedad privada no hay incentivo: nadie arriesga su dinero en un negocio si no puede quedarse con lo que gana." },
+    { t: "mc", sh: true, n: "95", q: "¿Significa la libre empresa que el gobierno no tiene absolutamente ningún papel en la economía? Explique.",
+      o: ["No. El gobierno tiene un papel limitado: protege la propiedad, hace cumplir los contratos y las leyes, y cobra impuestos y aranceles.", "Sí. En la libre empresa el gobierno no puede aprobar ninguna ley que afecte a los negocios ni al comercio.", "No. El gobierno decide qué produce cada empresa y a qué precio debe vender sus productos."], a: 0,
+      e: "Libre empresa significa poca intervención, no ninguna. Por ejemplo, el Congreso regula el comercio interestatal y establece aranceles." }
+  ] },
+  { id: "p10d", title: "La guerra bancaria de Jackson y el Pánico de 1837", sub: "Últimas filas de la tabla", how: "Toca la mejor respuesta.", items: [
+    { t: "mc", sh: true, cat: "La guerra bancaria de Jackson", q: "¿Qué ocurrió en la guerra bancaria de Jackson?",
+      o: ["Jackson vetó la renovación del Segundo Banco de los Estados Unidos y pasó el dinero federal a bancos estatales.", "Jackson creó el Segundo Banco de los Estados Unidos para pagar la deuda de la Guerra de 1812.", "Jackson pidió a la Corte Suprema que cerrara todos los bancos estatales del país."], a: 0,
+      e: "Jackson creía que el banco nacional tenía demasiado poder y favorecía a los ricos del noreste." },
+    { t: "mc", sh: true, cat: "La guerra bancaria de Jackson", q: "¿Qué efecto económico tuvo la guerra bancaria de Jackson?",
+      o: ["Sin un banco nacional, los bancos estatales prestaron dinero con facilidad e imprimieron mucho papel moneda, lo que causó inflación.", "Sin un banco nacional, los bancos estatales dejaron de prestar dinero y los precios bajaron durante diez años.", "Sin un banco nacional, el gobierno federal tomó el control de todas las fábricas y los bancos del noreste."], a: 0,
+      e: "El banco nacional frenaba los préstamos de los bancos estatales. Sin él, el crédito creció sin control." },
+    { t: "mc", sh: true, cat: "Pánico de 1837", q: "¿Qué fue el Pánico de 1837?",
+      o: ["Una grave crisis económica: muchos bancos quebraron y miles de personas perdieron su trabajo.", "Una rebelión de agricultores de Pensilvania contra un impuesto federal al whisky.", "Una gran subida de los aranceles que Carolina del Sur intentó anular dentro del estado."], a: 0,
+      e: "La crisis comenzó cuando Martin Van Buren acababa de llegar a la presidencia y duró varios años." },
+    { t: "mc", sh: true, cat: "Pánico de 1837", q: "¿Qué causó el Pánico de 1837?",
+      o: ["Los préstamos fáciles, la especulación con tierras y las políticas bancarias de Jackson.", "El bloqueo británico de los puertos estadounidenses durante la Guerra de 1812.", "La compra del territorio de Luisiana a Francia, que dejó al gobierno sin dinero."], a: 0,
+      e: "Jackson ordenó que las tierras federales se pagaran con oro o plata. La gente corrió a cambiar su papel moneda y muchos bancos no pudieron pagar." }
+  ] },
+  { id: "p10e", title: "E. Oferta y demanda", sub: "Preguntas 99–100", how: "Toca la mejor respuesta. Es la que podrías escribir en el examen.", items: [
+    { t: "mc", sh: true, n: "99", q: "¿Cómo influyeron las restricciones a las importaciones durante la Guerra de 1812 en la industria manufacturera estadounidense?",
+      o: ["Llegaban menos productos británicos, pero la demanda continuaba. Los estadounidenses construyeron sus propias fábricas y la manufactura creció.", "Llegaban más productos británicos y a mejor precio. Las fábricas estadounidenses no pudieron competir y cerraron.", "Las restricciones no tuvieron ningún efecto, porque en esa época Estados Unidos no compraba productos de otros países."], a: 0,
+      e: "Oferta y demanda: bajó la oferta de productos importados y la demanda siguió igual. Producir en el país se volvió un buen negocio, sobre todo en el noreste." },
+    { t: "mc", sh: true, n: "100", q: "¿Por qué los fabricantes del norte generalmente apoyaban los aranceles proteccionistas, mientras que los productores agrícolas del sur a menudo se oponían a ellos?",
+      o: ["Los aranceles encarecían los productos importados. Eso ayudaba a vender los productos del norte, pero el sur pagaba más por lo que compraba y temía vender menos algodón a Europa.", "Los aranceles abarataban los productos importados. Eso ayudaba a los agricultores del sur, pero el norte perdía clientes frente a las fábricas europeas.", "Los aranceles eran impuestos sobre las cosechas. El norte no cultivaba casi nada, pero el sur debía pagar por cada cosecha de algodón."], a: 0,
+      e: "El norte vendía manufacturas y quería protección contra la competencia británica. El sur compraba manufacturas y exportaba algodón, así que los aranceles solo le costaban dinero." }
+  ] }
+  ] }
+];
+</script>
+
+<script>
+/* ===================== APLICACIÓN ===================== */
+(function () {
+  "use strict";
+  var KEY = "repaso-historia-eeuu-v1";
+  var mem = { r: {} };
+  try { var saved = JSON.parse(localStorage.getItem(KEY)); if (saved && saved.r) mem = saved; } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} }
+
+  var app = document.getElementById("app");
+  var crumb = document.getElementById("crumb");
+  var view = { name: "home" };
+  var session = null;
+  var calm = false;
+  try { calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+
+  function el(tag, cls, txt) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (txt != null) n.textContent = txt;
+    return n;
+  }
+  function btn(cls, txt, fn) { var b = el("button", cls, txt); b.type = "button"; b.addEventListener("click", fn); return b; }
+  function shuffle(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function show(node) { try { node.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "nearest" }); } catch (e) {} }
+
+  function findPart(id) { for (var i = 0; i < PARTS.length; i++) if (PARTS[i].id === id) return PARTS[i]; return null; }
+  function findSec(id) {
+    for (var i = 0; i < PARTS.length; i++) for (var j = 0; j < PARTS[i].secs.length; j++)
+      if (PARTS[i].secs[j].id === id) return { part: PARTS[i], sec: PARTS[i].secs[j], idx: j };
+    return null;
+  }
+  function secOk(sec) { var n = 0; for (var i = 0; i < sec.items.length; i++) if (mem.r[sec.id + ":" + i] === 1) n++; return n; }
+  function partOk(p) { var n = 0; p.secs.forEach(function (s) { n += secOk(s); }); return n; }
+  function partTotal(p) { var n = 0; p.secs.forEach(function (s) { n += s.items.length; }); return n; }
+  function shortPart(p) { return p.title.split(":")[0]; }
+
+  function meter(ok, total) {
+    var m = el("div", "meter");
+    var tr = el("span", "track"); var f = el("span", "fill"); f.style.width = (total ? Math.round(ok / total * 100) : 0) + "%"; tr.appendChild(f);
+    m.appendChild(tr); m.appendChild(el("span", null, ok + " de " + total));
+    return m;
+  }
+
+  function go(v) { view = v; try { history.pushState(v, ""); } catch (e) {} render(); }
+  window.addEventListener("popstate", function (ev) { view = ev.state || { name: "home" }; render(); });
+  document.getElementById("home").addEventListener("click", function () { if (view.name !== "home") go({ name: "home" }); else window.scrollTo(0, 0); });
+
+  function render() {
+    app.textContent = "";
+    if (view.name === "part") renderPart(findPart(view.id));
+    else if (view.name === "sec") { var f = findSec(view.id); startSec(f.sec, null); renderItem(); }
+    else if (view.name === "tabla") renderTabla(findSec(view.id));
+    else renderHome();
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- Inicio ---------- */
+  function renderHome() {
+    crumb.textContent = "";
+    var hero = el("div", "hero");
+    hero.appendChild(el("p", "eyebrow", "Repaso para el examen"));
+    hero.appendChild(el("h1", null, "Historia de los Estados Unidos"));
+    hero.appendChild(el("p", "lead", "Elige una parte para practicar. Todo se responde tocando la pantalla."));
+    app.appendChild(hero);
+    var list = el("div", "list");
+    PARTS.forEach(function (p) {
+      var c = btn("card", null, function () { go({ name: "part", id: p.id }); });
+      var top = el("div", "card-top");
+      top.appendChild(el("span", "badge", p.badge));
+      top.appendChild(el("span", "card-t", p.title));
+      c.appendChild(top);
+      c.appendChild(meter(partOk(p), partTotal(p)));
+      list.appendChild(c);
+    });
+    app.appendChild(list);
+    var reset = btn("linkbtn", "Borrar mi progreso", function () {
+      reset.hidden = true;
+      var box = el("div", "confirm");
+      box.appendChild(el("span", null, "¿Borrar todo el progreso guardado?"));
+      box.appendChild(btn("back", "Sí, borrar", function () { mem = { r: {} }; save(); render(); }));
+      box.appendChild(btn("back", "Cancelar", function () { box.remove(); reset.hidden = false; }));
+      app.appendChild(box); show(box);
+    });
+    app.appendChild(reset);
+  }
+
+  /* ---------- Una parte ---------- */
+  function renderPart(p) {
+    crumb.textContent = shortPart(p);
+    var h = el("div", "part-h");
+    h.appendChild(el("h1", null, p.title));
+    h.appendChild(el("p", "lead", p.intro));
+    app.appendChild(h);
+    var list = el("div", "list");
+    p.secs.forEach(function (s) {
+      var c = btn("card", null, function () { go({ name: "sec", id: s.id }); });
+      var d = el("div");
+      d.appendChild(el("div", "card-t", s.title));
+      d.appendChild(el("div", "card-s", s.sub + " · " + s.items.length + (s.items.length === 1 ? " ejercicio" : " ejercicios")));
+      c.appendChild(d);
+      c.appendChild(meter(secOk(s), s.items.length));
+      list.appendChild(c);
+      if (s.tabla) list.appendChild(btn("linkbtn", "Ver la tabla completa de repaso", function () { go({ name: "tabla", id: s.id }); }));
+    });
+    app.appendChild(list);
+  }
+
+  /* ---------- Tabla de repaso ---------- */
+  function renderTabla(f) {
+    var sec = f.sec, part = f.part;
+    crumb.textContent = shortPart(part) + " · Tabla";
+    var top = el("div", "run-top");
+    top.appendChild(btn("back", "‹ " + shortPart(part), function () { go({ name: "part", id: part.id }); }));
+    app.appendChild(top);
+    var h = el("div", "part-h");
+    h.appendChild(el("h1", null, sec.title));
+    h.appendChild(el("p", "lead", "Tabla completa para repasar antes de practicar."));
+    app.appendChild(h);
+    var groups = [], byKey = {};
+    function add(key, label, text) {
+      if (!byKey[key]) { byKey[key] = { title: key, lines: [] }; groups.push(byKey[key]); }
+      byKey[key].lines.push([label, text]);
+    }
+    sec.items.forEach(function (it) {
+      if (sec.tabla === "two") it.steps.forEach(function (st) { add(it.q, st.l, POOLS[st.pool][st.a]); });
+      else {
+        var set = SETS[it.set], name = (set.full || set.o)[it.a];
+        if (sec.tabla === "cat") add(it.cat, name, it.q); else add(name, it.cat || "", it.q);
+      }
+    });
+    if (sec.tabla === "ans") {
+      var order = (SETS[sec.items[0].set].full || SETS[sec.items[0].set].o);
+      groups.sort(function (a, b) { return order.indexOf(a.title) - order.indexOf(b.title); });
+    }
+    var wrap = el("div", "tbl");
+    groups.forEach(function (g) {
+      var row = el("div", "row"); row.appendChild(el("h2", null, g.title));
+      var dl = el("dl");
+      g.lines.forEach(function (ln) { if (ln[0]) dl.appendChild(el("dt", null, ln[0])); dl.appendChild(el("dd", null, ln[1])); });
+      row.appendChild(dl); wrap.appendChild(row);
+    });
+    app.appendChild(wrap);
+    app.appendChild(btn("btn", "Practicar esta sección", function () { go({ name: "sec", id: sec.id }); }));
+  }
+
+  /* ---------- Práctica ---------- */
+  function startSec(sec, only) {
+    var idx = only || sec.items.map(function (_, i) { return i; });
+    if (sec.mix || only) idx = shuffle(idx);
+    session = { sid: sec.id, q: idx, pos: 0, ok: 0, miss: [] };
+  }
+
+  function buildSteps(it) {
+    function fromList(o, a, mix) {
+      var arr = o.map(function (t, i) { return { t: t, c: i === a }; });
+      return mix ? shuffle(arr) : arr;
+    }
+    if (it.t === "mc") return [{ opts: fromList(it.o, it.a, it.sh), letters: true }];
+    if (it.t === "pick") { var s = SETS[it.set]; return [{ opts: fromList(s.o, it.a, false), grid: s.grid, duo: s.o.length === 2 }]; }
+    return it.steps.map(function (st) {
+      if (st.set) { var s2 = SETS[st.set]; return { l: st.l, opts: fromList(s2.o, st.a, false), grid: s2.grid }; }
+      if (st.pool) {
+        var pool = POOLS[st.pool], others = [];
+        pool.forEach(function (_, i) { if (i !== st.a) others.push(i); });
+        var pickIdx = shuffle(others).slice(0, 2);
+        var arr = [{ t: pool[st.a], c: true }].concat(pickIdx.map(function (i) { return { t: pool[i], c: false }; }));
+        return { l: st.l, opts: shuffle(arr), letters: true };
+      }
+      return { l: st.l, opts: fromList(st.o, st.a, true), letters: true };
+    });
+  }
+
+  function renderItem() {
+    var f = findSec(session.sid), sec = f.sec, part = f.part;
+    var idx = session.q[session.pos], it = sec.items[idx];
+    app.textContent = "";
+    crumb.textContent = shortPart(part) + " · " + sec.title;
+
+    var top = el("div", "run-top");
+    top.appendChild(btn("back", "‹ " + shortPart(part), function () { go({ name: "part", id: part.id }); }));
+    var tr = el("span", "track"); var fl = el("span", "fill"); fl.style.width = Math.round(session.pos / session.q.length * 100) + "%"; tr.appendChild(fl);
+    top.appendChild(tr);
+    top.appendChild(el("span", "count", (session.pos + 1) + " de " + session.q.length));
+    app.appendChild(top);
+
+    var card = el("div", "q");
+    var meta = el("div", "q-meta");
+    if (it.n) meta.appendChild(el("span", null, (it.t === "err" ? "Enunciado " : it.t === "two" ? "Escenario " : it.t === "pick" ? "Afirmación " : "Pregunta ") + it.n));
+    if (it.cat) meta.appendChild(el("span", "chip", it.cat));
+    if (!it.n && !it.cat) meta.appendChild(el("span", null, it.t === "two" ? "Evento" : "Derechos o protecciones"));
+    card.appendChild(meta);
+    if (it.ctx) card.appendChild(el("p", "ctx", it.ctx));
+    if (it.say) {
+      var cx = el("div", "ctx");
+      it.say.forEach(function (pair) { cx.appendChild(el("span", "who", pair[0])); cx.appendChild(el("span", "say", pair[1])); });
+      card.appendChild(cx);
+    }
+    if (it.t !== "err") card.appendChild(el("p", "q-text", it.q));
+    card.appendChild(el("p", "how", sec.how));
+    app.appendChild(card);
+
+    function finish(ok, pre) {
+      mem.r[sec.id + ":" + idx] = ok ? 1 : 0; save();
+      if (ok) session.ok++; else session.miss.push(idx);
+      var fb = el("div", "fb " + (ok ? "ok" : "bad"));
+      fb.setAttribute("role", "status");
+      fb.appendChild(el("p", "fb-t", ok ? "Correcto." : "No exactamente."));
+      if (pre) fb.appendChild(el("p", null, pre));
+      if (it.e) fb.appendChild(el("p", null, it.e));
+      if (it.fix) { fb.appendChild(el("p", "fb-l", "Enunciado corregido")); fb.appendChild(el("p", "fb-fix", it.fix)); }
+      var last = session.pos === session.q.length - 1;
+      fb.appendChild(btn("btn", last ? "Ver mi resultado" : "Siguiente", function () {
+        session.pos++;
+        if (session.pos >= session.q.length) renderDone(); else { renderItem(); window.scrollTo(0, 0); }
+      }));
+      app.appendChild(fb); show(fb);
+    }
+
+    if (it.t === "err") runErr(it, card, finish); else runSteps(it, card, finish);
+  }
+
+  function runSteps(it, host, finish) {
+    var steps = buildSteps(it), allOk = true, i = 0;
+    function next() {
+      var st = steps[i];
+      var box = el("div", "step");
+      if (st.l) box.appendChild(el("p", "step-l", (steps.length > 1 ? (i + 1) + ". " : "") + st.l));
+      var wrap = el("div", "opts" + (st.grid ? " grid" : st.duo ? " duo" : ""));
+      var buttons = [];
+      st.opts.forEach(function (op, k) {
+        var b = el("button", "opt"); b.type = "button";
+        if (st.letters) b.appendChild(el("span", "ltr", "ABCD".charAt(k)));
+        b.appendChild(el("span", "txt", op.t));
+        b.addEventListener("click", function () {
+          buttons.forEach(function (x, m) {
+            x.disabled = true;
+            if (st.opts[m].c) { x.classList.add("is-ok"); x.appendChild(el("span", "mark", "Correcta")); }
+          });
+          if (!op.c) { b.classList.add("is-bad"); b.appendChild(el("span", "mark", "Tu respuesta")); allOk = false; }
+          i++;
+          if (i < steps.length) next(); else finish(allOk, null);
+        });
+        buttons.push(b); wrap.appendChild(b);
+      });
+      box.appendChild(wrap); host.appendChild(box);
+      if (i > 0) show(box);
+    }
+    next();
+  }
+
+  function runErr(it, host, finish) {
+    var p = el("p", "sent"), locked = false, how = host.lastChild;
+    it.s.forEach(function (s, k) {
+      var sp = el("span", "seg t" + (k % 4), s);
+      sp.tabIndex = 0; sp.setAttribute("role", "button");
+      function pick() {
+        if (locked) return; locked = true;
+        var ok = it.ok.indexOf(k) >= 0;
+        p.classList.add("locked");
+        Array.prototype.forEach.call(p.querySelectorAll(".seg"), function (node, m) {
+          node.removeAttribute("tabindex"); node.removeAttribute("role");
+          if (it.ok.indexOf(m) >= 0) node.classList.add("seg-err");
+          else if (m === k) node.classList.add("seg-miss");
+        });
+        finish(ok, ok ? "Encontraste el error. Está tachado en rojo." : "La parte que tocaste no contiene el error. El error es la parte tachada en rojo.");
+      }
+      sp.addEventListener("click", pick);
+      sp.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+      p.appendChild(sp); p.appendChild(document.createTextNode(" "));
+    });
+    host.insertBefore(p, how);
+  }
+
+  function renderDone() {
+    var f = findSec(session.sid), sec = f.sec, part = f.part;
+    var total = session.q.length, ok = session.ok, miss = session.miss.slice();
+    app.textContent = "";
+    crumb.textContent = shortPart(part) + " · Resultado";
+    var d = el("div", "done");
+    d.appendChild(el("p", "eyebrow", sec.title));
+    var sc = el("p", "score", String(ok)); sc.appendChild(el("small", null, " de " + total)); d.appendChild(sc);
+    var pct = ok / total;
+    d.appendChild(el("p", null, pct === 1 ? "Excelente. Todas correctas." : pct >= 0.7 ? "Vas muy bien. Repasa las que fallaste." : "Sigue practicando. Repite las que fallaste y lee cada explicación."));
+    if (miss.length) d.appendChild(btn("btn", "Repetir las que fallé (" + miss.length + ")", function () { startSec(sec, miss); renderItem(); window.scrollTo(0, 0); }));
+    var nextSec = part.secs[f.idx + 1];
+    if (nextSec) d.appendChild(btn(miss.length ? "btn alt" : "btn", "Siguiente sección: " + nextSec.title, function () { go({ name: "sec", id: nextSec.id }); }));
+    d.appendChild(btn("btn alt", "Repetir toda la sección", function () { startSec(sec, null); renderItem(); window.scrollTo(0, 0); }));
+    d.appendChild(btn("btn alt", "Volver a " + shortPart(part), function () { go({ name: "part", id: part.id }); }));
+    app.appendChild(d);
+    window.scrollTo(0, 0);
+  }
+
+  try { history.replaceState(view, ""); } catch (e) {}
+  render();
+})();
+</script>
+</body>
+</html>
